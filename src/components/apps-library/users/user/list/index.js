@@ -52,7 +52,7 @@ const UserList = ({ users, currentPage, usersPerPage, paginate }) => {
                 <td className="px-6 py-4 text-gray-700 font-medium">
                   {user.first_name} {user.last_name}
                 </td>
-                <td className="px-6 py-4 text-gray-600">{user.roles.name}</td>
+                <td className="px-6 py-4 text-gray-600">{user.roles_name}</td>
               </tr>
             ))}
           </tbody>
@@ -108,14 +108,14 @@ const UserPageTest = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/account/list`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/account/list`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
         },
       });
 
-      const usersData = response.data?.express21?.results?.data;
+      const usersData = response.data?.warehouse?.results?.data;
       if (Array.isArray(usersData)) {
         setUsers(usersData);
       } else {

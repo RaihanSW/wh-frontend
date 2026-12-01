@@ -13,7 +13,7 @@ const LoginPortal = () => {
   useEffect(() => {
     const storedAccount = JSON.parse(localStorage.getItem('account'));
     if (storedAccount) {
-        navigate('/landingpage');
+        navigate('/Dashboard/Storage');
     }
   }, [navigate]);
 
@@ -42,7 +42,7 @@ const LoginPortal = () => {
       localStorage.setItem('account', JSON.stringify(data.warehouse.results.data));
       localStorage.setItem('token', data.warehouse.results.token);
       console.log(data.warehouse.results.token);
-      debugger
+
       navigate('/Dashboard/Storage'); // ganti ini nanti ya
     } catch (err) {
       setError(err.message);

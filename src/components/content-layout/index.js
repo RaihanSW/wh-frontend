@@ -68,12 +68,12 @@ const Roledetail = Loadable({
 });
 
 const UserDetail = Loadable({
-    loader: () => import("../apps-library/users/user/detail"),
+    loader: () => import("../apps-library/users/user/detail/"),
     loading: Loading
 });
 
 const UserList = Loadable({
-    loader: () => import("../apps-library/users/user/list"),
+    loader: () => import("../apps-library/users/user/list/"),
     loading: Loading
 });
 
