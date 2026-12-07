@@ -10,9 +10,10 @@ const Dashboard = () => {
     first_name: "",
     last_name: "",
     email: "",
-    roles_id: "",
+    role_id: 0,
     branch_name: "",
   });
+  const [password, setPassword] = useState("");
 
   const [user, setUser] = useState(null);
   const [roles, setRoles] = useState([]);
@@ -45,21 +46,6 @@ const Dashboard = () => {
           setRoles(rolesData);
         }
 
-        // Fetch branches
-        // const branchesResponse = await axios.get(
-        //   "https://partner-api.21express.co.id/masters/branch",
-        //   {
-        //     headers: {
-        //       Authorization: `Basic ${token}`,
-        //       "Content-Type": "application/json",
-        //     },
-        //   }
-        // );
-        // const branchesData = branchesResponse.data?.express21?.results?.data;
-        // if (Array.isArray(branchesData)) {
-        //   setBranches(branchesData);
-        // }
-
         // Fetch user data if UID exists
         if (uid && uid !== ":uid") {
           const userResponse = await axios.get(
@@ -78,7 +64,7 @@ const Dashboard = () => {
               first_name: userData.first_name || "",
               last_name: userData.last_name || "",
               email: userData.email || "",
-              roles_id: userData.roles_id || "",
+              role_id: userData.role_id || "",
               branch_name: userData.branch_name || "",
             });
             setUser(userData);
@@ -108,12 +94,19 @@ const Dashboard = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const token = localStorage.getItem("token");
+    const roleId = Number(formData.role_id);
+
+    if (formData.role_id === "" || !Number.isInteger(roleId)) {
+      setFormStatus("Please select a valid role.");
+      return;
+    }
 
     setIsSubmitting(true);
     setFormStatus("");
 
     const updatedData = {
       ...formData,
+      role_id: roleId,
       username: formData.email.split("@")[0],
       is_admin: false,
       is_active: true,
@@ -122,8 +115,8 @@ const Dashboard = () => {
     try {
       let response;
       if (uid && uid !== ":uid") {
-        response = await axios.post(
-          `${process.env.REACT_APP_BACKEND_HOST}/users/account`,
+        response = await axios.put(
+          `${process.env.REACT_APP_BACKEND_HOST}/account/${uid}`,
           { ...updatedData, uid },
           {
             headers: {
@@ -134,8 +127,8 @@ const Dashboard = () => {
         );
       } else {
         response = await axios.post(
-          `${process.env.REACT_APP_BACKEND_HOST}/users/account`,
-          updatedData,
+          `${process.env.REACT_APP_BACKEND_HOST}/account/register`,
+          { ...updatedData, password },
           {
             headers: {
               Authorization: `Basic ${token}`,
@@ -145,20 +138,21 @@ const Dashboard = () => {
         );
       }
 
-      const responseData = response.data?.express21?.results?.data;
+      const responseData = response.data?.warehouse?.results?.data;
 
       if (response.status === 200 && responseData) {
         setFormStatus(uid && uid !== ":uid" ? "User updated successfully!" : "User added successfully!");
         if (!uid || uid === ":uid") {
-          setFormData({ first_name: "", last_name: "", email: "", roles_id: "", branch_name: "" });
+          setFormData({ first_name: "", last_name: "", email: "", role_id: "", branch_name: "" });
+          setPassword("");
         }
       } else {
-        const errorMessage = response.data?.express21?.error_message || "Unknown error occurred.";
+        const errorMessage = response.data?.warehouse?.error_message || "Unknown error occurred.";
         setFormStatus(`Failed to submit data: ${errorMessage}`);
       }
     } catch (err) {
       const serverError =
-        err.response?.data?.express21?.error_message || "An error occurred while submitting the data.";
+        err.response?.data?.warehouse?.error_message || "An error occurred while submitting the data.";
       console.error("Error submitting data:", err);
       setFormStatus(serverError);
     } finally {
@@ -185,7 +179,7 @@ const Dashboard = () => {
       if (response.status === 200) {
         setFormStatus("User deleted successfully!");
         setIsDeleted(true);
-        setFormData({ first_name: "", last_name: "", email: "", roles_id: "" });
+        setFormData({ first_name: "", last_name: "", email: "", role_id: "" });
         setTimeout(() => {
           navigate("/users");
         }, 500);
@@ -203,7 +197,7 @@ const Dashboard = () => {
   if (loading) return <div>Loading...</div>;
 
   return (
-<div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
+<div className="min-h-screen flex flex-col items-center justify-center">
   <div className="bg-white shadow-lg rounded-lg p-6 w-full max-w-3xl">
     <h1 className="text-2xl font-bold text-blue-700 mb-6 text-center">
       {uid && uid !== ":uid" ? `Edit User - ${user?.username}` : "Add New User"}
@@ -268,8 +262,8 @@ const Dashboard = () => {
             <div className="relative">
               <FaIdBadge className="absolute left-3 top-3 text-gray-400" />
               <select
-                name="roles_id"
-                value={formData.roles_id}
+                name="role_id"
+                value={formData.role_id}
                 onChange={handleChange}
                 className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black"
               >
@@ -284,26 +278,26 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Branch Row - Now on its own line */}
-        {/* <div>
-          <label className="block font-semibold text-gray-700 mb-1">Branch</label>
-          <div className="relative">
-            <FaIdBadge className="absolute left-3 top-3 text-gray-400" />
-            <select
-              name="branch_name"
-              value={formData.branch_name}
-              onChange={handleChange}
-              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black"
-            >
-              <option value="">Select Branch</option>
-              {branches.map((branch) => (
-                <option key={branch.id} value={branch.name}>
-                  {branch.name}
-                </option>
-              ))}
-            </select>
+        {(!uid || uid === ":uid") && (
+          <div>
+            <label className="block font-semibold text-gray-700 mb-1">Password</label>
+            <p className="text-red-500 text-xs opacity-80">
+              * Minimal 8 character
+            </p>
+            <p className="text-red-500 text-xs opacity-80">
+              * Must contain Capital letter, number, and symbol
+            </p>
+            <input
+              type="password"
+              name="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-black"
+              placeholder="Enter password"
+              required
+            />
           </div>
-        </div> */}
+        )}
 
         {/* Buttons Row */}
         <div className="flex justify-center items-center space-x-4 pt-4">
