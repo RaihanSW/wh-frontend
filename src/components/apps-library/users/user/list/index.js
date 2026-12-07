@@ -162,7 +162,7 @@ const UserPageTest = () => {
 
   return (
     // Added padding top 100px to push content below topbar
-    <div className="max-w-7xl mx-auto p-8 bg-gray-50 rounded-lg shadow-xl space-y-12" style={{ paddingTop: "100px" }}>
+    <div className="max-w-5xl mx-auto p-8 bg-gray-50 rounded-lg shadow-xl" style={{ paddingTop: "100px" }}>
       {/* Title Section */}
       <h2 className="text-4xl font-bold text-gray-800 mb-6">User List</h2>
 

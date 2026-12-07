@@ -25,7 +25,7 @@ const Detail = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/roles?id=${id}`,
+        `${process.env.REACT_APP_BACKEND_HOST}/role/${id}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -34,7 +34,7 @@ const Detail = () => {
         }
       );
 
-      const roleData = response.data?.express21?.results?.data;
+      const roleData = response.data?.warehouse?.results?.data;
       if (roleData) {
         setFormData({
           id: roleData.id || "",
@@ -68,25 +68,37 @@ const Detail = () => {
       return;
     }
 
-    const dataToSend = {
-      id: formData.id,
-      name: formData.role,
-    };
+    const isUpdate = id && id !== ":id";
+    const dataToSend = { name: formData.role };
 
     try {
-      const response = await axios.post(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/roles`,
-        dataToSend,
-        {
-          headers: {
-            Authorization: `Basic ${token}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const requestConfig = {
+        headers: {
+          Authorization: `Basic ${token}`,
+          "Content-Type": "application/json",
+        },
+      };
+      const response = isUpdate
+        ? await axios.put(
+            `${process.env.REACT_APP_BACKEND_HOST}/role/${id}`,
+            dataToSend,
+            requestConfig
+          )
+        : await axios.post(
+            `${process.env.REACT_APP_BACKEND_HOST}/role/`,
+            dataToSend,
+            requestConfig
+          );
 
       if (response.status === 200) {
-        alert(`Data berhasil dikirim: ID: ${formData.id}, Role: ${formData.role}`);
+        alert(isUpdate ? 'Role berhasil diperbarui.' : 'Role berhasil ditambahkan.');
+        if (!isUpdate) {
+          setFormData({
+            id: '',
+            role: '',
+            admin: '',
+          });
+        }
       } else {
         alert(`Gagal mengirim data: ${response.status}`);
       }
@@ -94,12 +106,6 @@ const Detail = () => {
       console.error('Error submitting data:', error);
       alert('Terjadi kesalahan saat mengirim data.');
     }
-
-    setFormData({
-      id: '',
-      role: '',
-      admin: '',
-    });
   };
 
   const handleCancel = () => {
@@ -115,23 +121,23 @@ const Detail = () => {
       <div className="w-full max-w-lg bg-white p-6">
         <form onSubmit={handleSubmit}>
 
-{/* ID Input (Hidden if ID === "uid") */}
-{(id && id !== "uid") && (
-  <div className="mb-4 flex items-center">
-    <label htmlFor="id" className="w-1/4 text-gray-700 font-bold text-right mr-4">
-      ID
-    </label>
-    <input
-      type="text"
-      id="id"
-      name="id"
-      value={formData.id}
-      onChange={handleChange}
-      className="w-3/4 px-4 py-2 border rounded-lg bg-[#DCDFF1] text-black focus:outline-none focus:ring focus:ring-blue-500"
-      placeholder="Masukkan ID"
-    />
-  </div>
-)}
+          {/* ID Input (Hidden for new roles) */}
+          {(id && id !== ":id") && (
+            <div className="mb-4 flex items-center">
+              <label htmlFor="id" className="w-1/4 text-gray-700 font-bold text-right mr-4">
+                ID
+              </label>
+              <input
+                type="text"
+                id="id"
+                name="id"
+                value={formData.id}
+                onChange={handleChange}
+                className="w-3/4 px-4 py-2 border rounded-lg bg-[#DCDFF1] text-black focus:outline-none focus:ring focus:ring-blue-500"
+                placeholder="Masukkan ID"
+              />
+            </div>
+          )}
 
 
           {/* Role Input */}

@@ -29,14 +29,14 @@ const UserPageTest = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/roles/list?include_superadmin=true`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/role/list`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
         },
       });
 
-      const usersData = response.data?.express21?.results?.data;
+      const usersData = response.data?.warehouse?.results?.data;
       if (Array.isArray(usersData)) {
         setUsers(usersData);
       } else {
@@ -55,7 +55,7 @@ const UserPageTest = () => {
 
   // Mengubah handleAddClick untuk menggunakan navigate
   const handleAddClick = () => {
-    navigate('/Users/Role/Detail/uid');  // Mengarahkan ke halaman detail.js
+    navigate('/Users/Role/Detail/:id');  // Mengarahkan ke halaman detail.js
   };
 
   return (
@@ -70,7 +70,7 @@ const UserPageTest = () => {
           className="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-150 ml-4"
           onClick={handleAddClick}
         >
-          + Add User
+          + Add Role
         </button>
       </section>
         

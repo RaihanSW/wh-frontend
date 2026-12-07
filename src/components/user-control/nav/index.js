@@ -29,11 +29,31 @@ const Nav = () => {
                 },
                 {
                     "fa_tag": "",
+                    "id": 15,
+                    "name": "Warehouse",
+                    "order_id": 1,
+                    "parent_id": 3,
+                    "parent_name": "Master",
+                    "slug": "masters_warehouse",
+                    "url": "/Master/Warehouse"
+                },
+                {
+                    "fa_tag": "",
+                    "id": 16,
+                    "name": "Storage",
+                    "order_id": 2,
+                    "parent_id": 3,
+                    "parent_name": "Master",
+                    "slug": "masters_storage",
+                    "url": "/Master/Storage"
+                },
+                {
+                    "fa_tag": "",
                     "id": 7,
                     "name": "List Klaim",
                     "order_id": 1,
                     "parent_id": 4,
-                    "parent_name": "Claim",
+                    "parent_name": "Storage",
                     "slug": "operations_claim",
                     "url": "/Operations/Claim"
                 },
@@ -50,7 +70,7 @@ const Nav = () => {
                 {
                     "fa_tag": "",
                     "id": 4,
-                    "name": "Claim",
+                    "name": "Storage",
                     "order_id": 2,
                     "parent_id": null,
                     "parent_name": "",

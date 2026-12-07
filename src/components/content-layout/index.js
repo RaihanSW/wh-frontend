@@ -27,6 +27,26 @@ const DashboardStorage = Loadable({
     loading: Loading
 });
 
+const WarehouseList = Loadable({
+    loader: () => import("../apps-library/masters/warehouse/list/"),
+    loading: Loading
+});
+
+const StorageList = Loadable({
+    loader: () => import("../apps-library/masters/storage/list/"),
+    loading: Loading
+});
+
+const WarehouseDetail = Loadable({
+    loader: () => import("../apps-library/masters/warehouse/detail/"),
+    loading: Loading
+});
+
+const StorageDetail = Loadable({
+    loader: () => import("../apps-library/masters/storage/detail/"),
+    loading: Loading
+});
+
 const MenuWebmenuList = Loadable({
     loader: () => import("../apps-library/menu/webmenu/list/"),
     loading: Loading
@@ -109,6 +129,10 @@ return (
                 
                 {/* <Route path="/Dashboard/Fleet" element={<DashboardFleet />} /> */}
                 <Route path="/Dashboard/Storage" element={<DashboardStorage />} />
+                <Route path="/Master/Warehouse" element={<WarehouseList />} />
+                <Route path="/Master/Warehouse/Detail/:id" element={<WarehouseDetail />} />
+                <Route path="/Master/Storage" element={<StorageList />} />
+                <Route path="/Master/Storage/Detail/:id" element={<StorageDetail />} />
 
                 <Route path="/Menu/Webmenu/List" element={<MenuWebmenuList/>} />
                 <Route path="/Menu/Webmenu/Detail/:id" element={<MenuWebmenuDetail/>} />
