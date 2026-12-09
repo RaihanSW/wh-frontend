@@ -33,7 +33,7 @@ const UserPageTest = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/account?uid=${uid}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/users/account?uid=${uid}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -65,7 +65,7 @@ const UserPageTest = () => {
     const token = localStorage.getItem('token');
 
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/auth/account?filter_by_col=account_uid&filter_by_text=${uid}`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/users/auth/account?filter_by_col=account_uid&filter_by_text=${uid}`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
@@ -96,7 +96,7 @@ const UserPageTest = () => {
     try {
     const response = await axios({
         method: "post",
-        url: `${process.env.REACT_APP_BACKEND_HOST}/users/auth/account`,
+        url: `${process.env.REACT_APP_BACKEND_AUTH}/users/auth/account`,
         data: jsondata,  // Use the existing formData   
         headers: { 
             Authorization: `Basic ${token}`,

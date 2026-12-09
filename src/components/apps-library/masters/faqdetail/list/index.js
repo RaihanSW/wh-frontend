@@ -19,7 +19,7 @@ const FAQDetail = () => {
   const fetchFAQDetail = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/masters/faq_detail?filter_by_col=topic_id&filter_by_text=${id}`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/masters/faq_detail?filter_by_col=topic_id&filter_by_text=${id}`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',

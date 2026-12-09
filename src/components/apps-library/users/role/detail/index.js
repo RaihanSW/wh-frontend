@@ -25,7 +25,7 @@ const Detail = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/role/${id}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/role/${id}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -80,12 +80,12 @@ const Detail = () => {
       };
       const response = isUpdate
         ? await axios.put(
-            `${process.env.REACT_APP_BACKEND_HOST}/role/${id}`,
+            `${process.env.REACT_APP_BACKEND_AUTH}/role/${id}`,
             dataToSend,
             requestConfig
           )
         : await axios.post(
-            `${process.env.REACT_APP_BACKEND_HOST}/role/`,
+            `${process.env.REACT_APP_BACKEND_AUTH}/role/`,
             dataToSend,
             requestConfig
           );

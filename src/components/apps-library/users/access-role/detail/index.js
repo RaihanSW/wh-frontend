@@ -33,7 +33,7 @@ const UserPageTest = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/roles?id=${roles_id}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/users/roles?id=${roles_id}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -63,7 +63,7 @@ const UserPageTest = () => {
     const token = localStorage.getItem('token');
 
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/auth/roles?filter_by_col=roles_id&filter_by_text=${roles_id}`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/users/auth/roles?filter_by_col=roles_id&filter_by_text=${roles_id}`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
@@ -94,7 +94,7 @@ const UserPageTest = () => {
     try {
     const response = await axios({
         method: "post",
-        url: `${process.env.REACT_APP_BACKEND_HOST}/users/auth/roles`,
+        url: `${process.env.REACT_APP_BACKEND_AUTH}/users/auth/roles`,
         data: jsondata,  // Use the existing formData   
         headers: { 
             Authorization: `Basic ${token}`,

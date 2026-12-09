@@ -41,7 +41,7 @@ const UserPageTest = () => {
     const token = localStorage.getItem("token");
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/masters/faq_detail?filter_by_col=topic_id&filter_by_text=${id}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/masters/faq_detail?filter_by_col=topic_id&filter_by_text=${id}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -64,7 +64,7 @@ const UserPageTest = () => {
 
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/masters/faq_detail?filter_by_col=id&filter_by_text=${id}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/masters/faq_detail?filter_by_col=id&filter_by_text=${id}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -124,7 +124,7 @@ const UserPageTest = () => {
     try {
       let response;
       response = await axios.post(
-        `${process.env.REACT_APP_BACKEND_HOST}/masters/faq_detail`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/masters/faq_detail`,
         updatedData,
         {
           headers: {
@@ -179,7 +179,7 @@ const UserPageTest = () => {
     try {
       let response;
       response = await axios.delete(
-        `${process.env.REACT_APP_BACKEND_HOST || "http://192.168.4.27:7777"}/menus/web-menu`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/menus/web-menu`,
         {
           headers: {
             Authorization: `Basic ${token}`,

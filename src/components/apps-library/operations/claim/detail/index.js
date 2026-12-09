@@ -21,7 +21,7 @@ const ProfessionalClaimForm = () => {
     };
   };
 
-  const baseUrl = process.env.REACT_APP_BACKEND_HOST || "http://192.168.4.27:7777";
+  const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
 
   const [selectedCompany, setSelectedCompany] = useState('ANDALAN');
   const [claimCode, setClaimCode] = useState('');

@@ -202,7 +202,7 @@ const DatePicker = ({
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
       if (diffDays > 30) {
-        setLocalError('⚠️ Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
+        setLocalError('Ã¢Å¡Â Ã¯Â¸Â Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
       }
     }
   };
@@ -219,7 +219,7 @@ const DatePicker = ({
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
       if (diffDays > 30) {
-        setLocalError('⚠️ Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
+        setLocalError('Ã¢Å¡Â Ã¯Â¸Â Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
       }
     }
   };
@@ -232,7 +232,7 @@ const DatePicker = ({
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
       if (diffDays > 30) {
-        setLocalError('⚠️ Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
+        setLocalError('Ã¢Å¡Â Ã¯Â¸Â Rentang tanggal tidak boleh melebihi 30 hari dari tanggal mulai');
         return;
       }
     }
@@ -297,7 +297,7 @@ const DatePicker = ({
               onClick={handleClose}
               className="text-gray-400 hover:text-gray-600 transition"
             >
-              ✕
+              Ã¢Å“â€¢
             </button>
           </div>
 
@@ -340,7 +340,7 @@ const DatePicker = ({
 
             {localError && (
               <div className="flex items-center gap-2 p-2 bg-red-50 border border-red-200 rounded-md animate-shake">
-                <span className="text-red-500 flex-shrink-0">⚠️</span>
+                <span className="text-red-500 flex-shrink-0">Ã¢Å¡Â Ã¯Â¸Â</span>
                 <p className="text-xs text-red-600">{localError}</p>
               </div>
             )}
@@ -380,7 +380,7 @@ const DatePicker = ({
           <div className="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-md flex items-center gap-2">
             <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
             <p className="text-xs text-blue-700">
-              <span className="font-semibold">⏱️ Batas 30 Hari:</span> Pencarian dibatasi maksimal 30 hari dari tanggal mulai
+              <span className="font-semibold">Ã¢ÂÂ±Ã¯Â¸Â Batas 30 Hari:</span> Pencarian dibatasi maksimal 30 hari dari tanggal mulai
             </p>
           </div>
         </div>
@@ -420,7 +420,7 @@ const ClaimList = () => {
   const [tempSearchKeyword, setTempSearchKeyword] = useState('');
 
   // ============================================================
-  // PAGINATION STATE — 15 items per page (default)
+  // PAGINATION STATE Ã¢â‚¬â€ 15 items per page (default)
   // ============================================================
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(15);
@@ -449,7 +449,7 @@ const ClaimList = () => {
   });
 
   // API Base URL from .env
-  const baseUrl = process.env.REACT_APP_BACKEND_HOST || "http://192.168.4.27:7777";
+  const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
 
   // Get auth token from localStorage
   const getAuthToken = () => {
@@ -542,7 +542,7 @@ const ClaimList = () => {
       status_code: parsed.status_code || 'N/A',
       error_message: parsed.error_message,
     };
-    showAlert('error', '❌ Error', parsed.error_message || defaultMessage, details);
+    showAlert('error', 'Ã¢ÂÅ’ Error', parsed.error_message || defaultMessage, details);
   };
 
   const showSuccess = (title, message, details = null) => showAlert('success', title, message, details);
@@ -559,7 +559,7 @@ const ClaimList = () => {
     const diffTime = Math.abs(endDateObj - startDateObj);
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     if (diffDays > 30) {
-      setDateError('⚠️ Rentang tanggal tidak boleh melebihi 30 hari');
+      setDateError('Ã¢Å¡Â Ã¯Â¸Â Rentang tanggal tidak boleh melebihi 30 hari');
       return false;
     }
     setDateError('');
@@ -829,7 +829,7 @@ const ClaimList = () => {
   };
 
   // ============================================================
-  // HANDLE VIEW PDF — fetch with auth token, then open blob
+  // HANDLE VIEW PDF Ã¢â‚¬â€ fetch with auth token, then open blob
   // (so protected endpoints work; window.open alone would 401)
   // ============================================================
   const handleViewPDF = async (claimId, event) => {
@@ -928,7 +928,7 @@ const ClaimList = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -951,17 +951,17 @@ const ClaimList = () => {
       const deletedId = responseBody?.id ?? claimId;
 
       showSuccess(
-        '✅ Klaim Dihapus',
+        'Ã¢Å“â€¦ Klaim Dihapus',
         `Klaim berhasil dihapus!\n\n` +
-        `🆔 ID Klaim: ${deletedId}\n` +
-        `📋 Kode Klaim: ${claimCode}\n` +
-        `📦 No. Resi: ${shipmentCode}`
+        `Ã°Å¸â€ â€ ID Klaim: ${deletedId}\n` +
+        `Ã°Å¸â€œâ€¹ Kode Klaim: ${claimCode}\n` +
+        `Ã°Å¸â€œÂ¦ No. Resi: ${shipmentCode}`
       );
 
-      // ✅ Optimistic remove (instant UI update) — no waiting for API
+      // Ã¢Å“â€¦ Optimistic remove (instant UI update) Ã¢â‚¬â€ no waiting for API
       setClaims(prev => prev.filter(c => (c.id || c.claim_id) !== claimId));
 
-      // ✅ Then re-fetch from server to ensure sync with DB
+      // Ã¢Å“â€¦ Then re-fetch from server to ensure sync with DB
       await fetchClaims();
 
     } catch (error) {
@@ -974,7 +974,7 @@ const ClaimList = () => {
   const copyToClipboard = (text, event) => {
     event.stopPropagation();
     navigator.clipboard.writeText(text);
-    showInfo('📋 Copied', 'Nomor resi berhasil dicopy ke clipboard!');
+    showInfo('Ã°Å¸â€œâ€¹ Copied', 'Nomor resi berhasil dicopy ke clipboard!');
   };
 
   // Handle search
@@ -1048,7 +1048,7 @@ const ClaimList = () => {
   };
 
   // ============================================================
-  // PAGINATION HELPER — Generate page numbers with ellipsis
+  // PAGINATION HELPER Ã¢â‚¬â€ Generate page numbers with ellipsis
   // ============================================================
   const getPaginationPages = () => {
     const totalPages = Math.ceil(claims.length / itemsPerPage);
@@ -1149,7 +1149,7 @@ const ClaimList = () => {
           {canVerify && (
             <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
               <p className="text-green-700 text-sm font-medium">
-                ✅ Anda memiliki akses verifikasi sebagai {userRole}
+                Ã¢Å“â€¦ Anda memiliki akses verifikasi sebagai {userRole}
               </p>
             </div>
           )}
@@ -1339,7 +1339,7 @@ const ClaimList = () => {
                       }}
                       className="ml-1 hover:text-blue-900"
                     >
-                      ✕
+                      Ã¢Å“â€¢
                     </button>
                   </span>
                 )}
@@ -1353,7 +1353,7 @@ const ClaimList = () => {
                       }}
                       className="ml-1 hover:text-gray-900"
                     >
-                      ✕
+                      Ã¢Å“â€¢
                     </button>
                   </span>
                 )}
@@ -1367,7 +1367,7 @@ const ClaimList = () => {
                       }}
                       className="ml-1 hover:text-gray-900"
                     >
-                      ✕
+                      Ã¢Å“â€¢
                     </button>
                   </span>
                 )}
@@ -1382,7 +1382,7 @@ const ClaimList = () => {
                       }}
                       className="ml-1 hover:text-gray-900"
                     >
-                      ✕
+                      Ã¢Å“â€¢
                     </button>
                   </span>
                 )}
@@ -1447,18 +1447,18 @@ const ClaimList = () => {
                         <th className="p-4 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-24">Aksi</th>
                         <th className="p-4 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-16">No</th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700" onClick={() => handleSort("shipment_code")}>
-                          No. Resi {sortField === "shipment_code" && (sortDirection === "asc" ? "↑" : "↓")}
+                          No. Resi {sortField === "shipment_code" && (sortDirection === "asc" ? "Ã¢â€ â€˜" : "Ã¢â€ â€œ")}
                         </th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">No. Surat Klaim</th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700" onClick={() => handleSort("created_date")}>
-                          Tanggal Dibuat {sortField === "created_date" && (sortDirection === "asc" ? "↑" : "↓")}
+                          Tanggal Dibuat {sortField === "created_date" && (sortDirection === "asc" ? "Ã¢â€ â€˜" : "Ã¢â€ â€œ")}
                         </th>
                         <th className="p-4 text-xs font-bold text-black-500 uppercase tracking-wider">Customer</th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Jenis</th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Ownership</th>
                         <th className="p-4 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-32">Status</th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700" onClick={() => handleSort("total_price")}>
-                          Total Harga {sortField === "total_price" && (sortDirection === "asc" ? "↑" : "↓")}
+                          Total Harga {sortField === "total_price" && (sortDirection === "asc" ? "Ã¢â€ â€˜" : "Ã¢â€ â€œ")}
                         </th>
                         <th className="p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Dibuat Oleh</th>
                       </tr>
@@ -1519,7 +1519,7 @@ const ClaimList = () => {
                                   <FaEdit size={14} />
                                 </button>
 
-                                {/* ✅ PRINT/PDF BUTTON — ONLY WHEN STATUS = ACCEPTED */}
+                                {/* Ã¢Å“â€¦ PRINT/PDF BUTTON Ã¢â‚¬â€ ONLY WHEN STATUS = ACCEPTED */}
                                 {isAccepted && (
                                   <button
                                     onClick={(e) => handleViewPDF(claimId, e)}
@@ -1609,7 +1609,7 @@ const ClaimList = () => {
                 </div>
 
                 {/* ============================================================ */}
-                {/* PAGINATION — 15 items per page                                */}
+                {/* PAGINATION Ã¢â‚¬â€ 15 items per page                                */}
                 {/* ============================================================ */}
                 {totalPages > 1 && (
                   <div className="px-6 py-4 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -1636,7 +1636,7 @@ const ClaimList = () => {
                         className="px-2 py-1.5 text-sm border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
                         title="Halaman Pertama"
                       >
-                        ««
+                        Ã‚Â«Ã‚Â«
                       </button>
 
                       {/* Previous */}
@@ -1693,7 +1693,7 @@ const ClaimList = () => {
                         className="px-2 py-1.5 text-sm border border-gray-300 rounded-md disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors"
                         title="Halaman Terakhir"
                       >
-                        »»
+                        Ã‚Â»Ã‚Â»
                       </button>
                     </div>
                   </div>
@@ -1711,7 +1711,7 @@ const ClaimList = () => {
             <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
               <h3 className="text-xl font-bold text-gray-900">Detail Klaim #{selectedClaim.id || selectedClaim.claim_id}</h3>
               <button onClick={() => setShowDetailModal(false)} className="text-gray-500 hover:text-gray-700">
-                ✕
+                Ã¢Å“â€¢
               </button>
             </div>
             <div className="p-6 space-y-4">
@@ -1800,7 +1800,7 @@ const ClaimList = () => {
 
               <div className="flex justify-end gap-2 pt-4 border-t">
 
-                {/* ✅ PRINT/PDF BUTTON IN MODAL — ONLY WHEN STATUS = ACCEPTED */}
+                {/* Ã¢Å“â€¦ PRINT/PDF BUTTON IN MODAL Ã¢â‚¬â€ ONLY WHEN STATUS = ACCEPTED */}
                 {(selectedClaim.status_name || getStatusName(selectedClaim.status_id)) === "ACCEPTED" && (
                   <button
                     onClick={(e) => handleViewPDF(selectedClaim.id || selectedClaim.claim_id, e)}
@@ -1830,7 +1830,7 @@ const ClaimList = () => {
               onClick={() => setShowImageModal(false)}
               className="absolute -top-10 right-0 text-white hover:text-gray-300 text-2xl"
             >
-              ✕
+              Ã¢Å“â€¢
             </button>
             <img src={selectedImage} alt="Claim Document" className="w-full h-auto rounded-lg" />
           </div>
@@ -1855,7 +1855,7 @@ const ClaimList = () => {
               </div>
               <div className="flex-1">
                 <h3 className="text-lg font-semibold text-red-800 mb-2">
-                  ⚠️ Konfirmasi Hapus Klaim
+                  Ã¢Å¡Â Ã¯Â¸Â Konfirmasi Hapus Klaim
                 </h3>
                 <p className="text-sm text-gray-700 mb-3">
                   Apakah Anda yakin ingin menghapus klaim ini?
@@ -1881,7 +1881,7 @@ const ClaimList = () => {
                 </div>
 
                 <p className="text-xs text-red-600 mt-3 font-medium">
-                  ⚠️ Tindakan ini tidak dapat dibatalkan!
+                  Ã¢Å¡Â Ã¯Â¸Â Tindakan ini tidak dapat dibatalkan!
                 </p>
               </div>
             </div>

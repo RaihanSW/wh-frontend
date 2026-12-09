@@ -17,7 +17,7 @@ const UserPageTest = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/account/list`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/users/account/list`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
@@ -39,7 +39,7 @@ const UserPageTest = () => {
   const handleRevokeAccess = async (userId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.patch(`${process.env.REACT_APP_BACKEND_HOST}/users/account/${userId}/toggle-access`, {}, {
+      await axios.patch(`${process.env.REACT_APP_BACKEND_AUTH}/users/account/${userId}/toggle-access`, {}, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',

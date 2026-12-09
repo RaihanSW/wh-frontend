@@ -4,8 +4,8 @@
 
 - This is a React 18 single-page application for the 21 Express Employee Self Service (ESS) frontend.
 - It uses Create React App (`react-scripts`), React Router 6, Tailwind CSS, Axios/fetch, and React Loadable.
-- The frontend communicates with the REST backend through `REACT_APP_BACKEND_HOST`.
-- The project name in `package.json` is `fleet-management`.
+- The frontend communicates with the REST backend through `REACT_APP_BACKEND_AUTH`.
+- The project name in `package.json` is `warehouse-management`.
 
 ## Architecture
 
@@ -29,26 +29,26 @@
 Authorization: `Basic ${token}`
 ```
 
-- Read the API base URL with `process.env.REACT_APP_BACKEND_HOST`.
+- Read the API base URL with `process.env.REACT_APP_BACKEND_AUTH`.
 - Do not introduce secret values or credentials into frontend source code. The backend URL is safe to expose in the CRA build, but authentication secrets are not.
 - When authentication is missing or rejected, clear `account` and `token` and redirect to `/`.
 - Prefer extending `ContentLayout` routes when adding a feature page, and preserve existing URL capitalization and route groups.
 
 ## Environment Variables
 
-- Use `REACT_APP_BACKEND_HOST`, not `REACT_APP_BACKEND_URL`.
+- Use `REACT_APP_BACKEND_AUTH`, not `REACT_APP_BACKEND_URL`.
 - Development `.env` example:
 
 ```env
-REACT_APP_BACKEND_HOST=http://localhost:5000
+REACT_APP_BACKEND_AUTH=http://localhost:5000
 ```
 
 - CRA exposes variables only when they start with `REACT_APP_`.
 - Restart `npm start` after changing `.env` because CRA injects environment variables at build/start time.
-- Docker builds require `REACT_APP_BACKEND_HOST` as a build argument:
+- Docker builds require `REACT_APP_BACKEND_AUTH` as a build argument:
 
 ```powershell
-docker build --build-arg REACT_APP_BACKEND_HOST=https://api.example.com -t wh_frontend .
+docker build --build-arg REACT_APP_BACKEND_AUTH=https://api.example.com -t wh_frontend .
 ```
 
 - Do not rely on unrelated hardcoded fallback URLs unless the surrounding module already has that compatibility pattern.
@@ -88,7 +88,7 @@ docker build --build-arg REACT_APP_BACKEND_HOST=https://api.example.com -t wh_fr
 
 ## API Conventions
 
-- Build URLs from `process.env.REACT_APP_BACKEND_HOST` plus the backend path.
+- Build URLs from `process.env.REACT_APP_BACKEND_AUTH` plus the backend path.
 - Include the token for protected endpoints:
 
 ```js

@@ -1,9 +1,9 @@
 FROM node:18-alpine AS builder
 WORKDIR /app
-ARG REACT_APP_BACKEND_HOST
-RUN test -n "$REACT_APP_BACKEND_HOST" \
-    || { echo "ERROR: --build-arg REACT_APP_BACKEND_HOST=https://... is required"; exit 1; }
-ENV REACT_APP_BACKEND_HOST=$REACT_APP_BACKEND_HOST
+ARG REACT_APP_BACKEND_AUTH
+RUN test -n "$REACT_APP_BACKEND_AUTH" \
+    || { echo "ERROR: --build-arg REACT_APP_BACKEND_AUTH=https://... is required"; exit 1; }
+ENV REACT_APP_BACKEND_AUTH=$REACT_APP_BACKEND_AUTH
 ENV GENERATE_SOURCEMAP=false
 COPY package*.json ./
 RUN npm ci --silent --no-audit --no-fund

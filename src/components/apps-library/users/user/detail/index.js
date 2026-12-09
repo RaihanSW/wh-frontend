@@ -33,7 +33,7 @@ const Dashboard = () => {
       try {
         // Fetch roles
         const rolesResponse = await axios.get(
-          `${process.env.REACT_APP_BACKEND_HOST}/role/list`,
+          `${process.env.REACT_APP_BACKEND_AUTH}/role/list`,
           {
             headers: {
               Authorization: `Basic ${token}`,
@@ -49,7 +49,7 @@ const Dashboard = () => {
         // Fetch user data if UID exists
         if (uid && uid !== ":uid") {
           const userResponse = await axios.get(
-            `${process.env.REACT_APP_BACKEND_HOST}/account/${uid}`,
+            `${process.env.REACT_APP_BACKEND_AUTH}/account/${uid}`,
             {
               headers: {
                 Authorization: `Basic ${token}`,
@@ -116,7 +116,7 @@ const Dashboard = () => {
       let response;
       if (uid && uid !== ":uid") {
         response = await axios.put(
-          `${process.env.REACT_APP_BACKEND_HOST}/account/${uid}`,
+          `${process.env.REACT_APP_BACKEND_AUTH}/account/${uid}`,
           { ...updatedData, uid },
           {
             headers: {
@@ -127,7 +127,7 @@ const Dashboard = () => {
         );
       } else {
         response = await axios.post(
-          `${process.env.REACT_APP_BACKEND_HOST}/account/register`,
+          `${process.env.REACT_APP_BACKEND_AUTH}/account/register`,
           { ...updatedData, password },
           {
             headers: {
@@ -167,7 +167,7 @@ const Dashboard = () => {
       setIsSubmitting(true);
 
       const response = await axios.delete(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/account`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/users/account`,
         {
           headers: {
             Authorization: `Basic ${token}`,

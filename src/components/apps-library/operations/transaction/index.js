@@ -45,13 +45,13 @@ const ClaimList = () => {
 
   if (urlPage && !isNaN(urlPage) && urlPage > 0) {
     finalPage = urlPage;
-    console.log("✅ Using URL page:", urlPage);
+    console.log("Ã¢Å“â€¦ Using URL page:", urlPage);
   } else if (storedPage && !isNaN(storedPage) && storedPage > 0) {
     finalPage = storedPage;
-    console.log("✅ Using stored page from detail:", storedPage);
+    console.log("Ã¢Å“â€¦ Using stored page from detail:", storedPage);
   } else if (memory.page && memory.page > 0) {
     finalPage = memory.page;
-    console.log("✅ Using memory page:", memory.page);
+    console.log("Ã¢Å“â€¦ Using memory page:", memory.page);
   }
 
   if (urlItems && !isNaN(urlItems) && urlItems > 0) {
@@ -62,9 +62,9 @@ const ClaimList = () => {
     finalItems = memory.itemsPerPage;
   }
 
-  console.log("🔵 Final page:", finalPage);
-  console.log("🔵 Final itemsPerPage:", finalItems);
-  console.log("🔵 Highlighting ID:", storedClaimId || memory.clickedId);
+  console.log("Ã°Å¸â€Âµ Final page:", finalPage);
+  console.log("Ã°Å¸â€Âµ Final itemsPerPage:", finalItems);
+  console.log("Ã°Å¸â€Âµ Highlighting ID:", storedClaimId || memory.clickedId);
 
   // ============================================
   // ALL STATE DECLARATIONS
@@ -108,7 +108,7 @@ const ClaimList = () => {
   // ============================================
   // BASE URL & AUTH
   // ============================================
-  const baseUrl = process.env.REACT_APP_BACKEND_HOST || "http://192.168.4.27:7777";
+  const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
 
   const getAuthHeaders = () => {
     const token = localStorage.getItem("token");
@@ -124,10 +124,10 @@ const ClaimList = () => {
   const findAndNavigateToClaim = (claimId, data) => {
     if (!claimId || !data || data.length === 0) return false;
     
-    console.log("🔍 Searching for claim ID:", claimId);
-    console.log("🔍 Total claims:", data.length);
-    console.log("🔍 Items per page:", itemsPerPage);
-    console.log("🔍 Current page:", currentPage);
+    console.log("Ã°Å¸â€Â Searching for claim ID:", claimId);
+    console.log("Ã°Å¸â€Â Total claims:", data.length);
+    console.log("Ã°Å¸â€Â Items per page:", itemsPerPage);
+    console.log("Ã°Å¸â€Â Current page:", currentPage);
     
     const index = data.findIndex(item => {
       const id = item.id || item.claim_id;
@@ -135,18 +135,18 @@ const ClaimList = () => {
     });
     
     if (index === -1) {
-      console.log("❌ Claim ID not found in data:", claimId);
+      console.log("Ã¢ÂÅ’ Claim ID not found in data:", claimId);
       return false;
     }
     
-    console.log("✅ Claim found at index:", index);
+    console.log("Ã¢Å“â€¦ Claim found at index:", index);
     
     const calculatedPage = Math.floor(index / itemsPerPage) + 1;
-    console.log("📄 Calculated page:", calculatedPage);
-    console.log("📄 Current page:", currentPage);
+    console.log("Ã°Å¸â€œâ€ž Calculated page:", calculatedPage);
+    console.log("Ã°Å¸â€œâ€ž Current page:", currentPage);
     
     if (calculatedPage !== currentPage) {
-      console.log("🔄 Navigating to page:", calculatedPage);
+      console.log("Ã°Å¸â€â€ž Navigating to page:", calculatedPage);
       setCurrentPage(calculatedPage);
       memory.page = calculatedPage;
       
@@ -169,12 +169,12 @@ const ClaimList = () => {
   // ============================================
   useEffect(() => {
     if (!loading && filteredClaims.length > 0 && storedClaimId && !hasRestored.current) {
-      console.log("🔍 Checking for stored claim ID:", storedClaimId);
+      console.log("Ã°Å¸â€Â Checking for stored claim ID:", storedClaimId);
       
       const found = findAndNavigateToClaim(storedClaimId, filteredClaims);
       
       if (!found) {
-        console.log("🔄 Trying full claims list...");
+        console.log("Ã°Å¸â€â€ž Trying full claims list...");
         findAndNavigateToClaim(storedClaimId, claims);
       }
       
@@ -190,7 +190,7 @@ const ClaimList = () => {
         setTimeout(() => {
           const row = document.getElementById(`row-${idToHighlight}`);
           if (row) {
-            console.log("🔵 Highlighting row:", idToHighlight);
+            console.log("Ã°Å¸â€Âµ Highlighting row:", idToHighlight);
             row.scrollIntoView({ behavior: 'smooth', block: 'center' });
             row.style.backgroundColor = '#fef3c7';
             row.style.transition = 'background-color 0.5s';
@@ -204,9 +204,9 @@ const ClaimList = () => {
               setHighlightedId(null);
             }, 300);
           } else {
-            console.log("🔵 Row not found in current data:", idToHighlight);
+            console.log("Ã°Å¸â€Âµ Row not found in current data:", idToHighlight);
             if (storedClaimId) {
-              console.log("🔄 Retrying search for claim:", storedClaimId);
+              console.log("Ã°Å¸â€â€ž Retrying search for claim:", storedClaimId);
               findAndNavigateToClaim(storedClaimId, filteredClaims);
             }
           }
@@ -224,7 +224,7 @@ const ClaimList = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       window.__returnToClaim = null;
-      console.log("🔵 Cleared window.__returnToClaim");
+      console.log("Ã°Å¸â€Âµ Cleared window.__returnToClaim");
     }, 300);
     
     return () => clearTimeout(timer);
@@ -241,7 +241,7 @@ const ClaimList = () => {
   useEffect(() => {
     memory.page = currentPage;
     memory.itemsPerPage = itemsPerPage;
-    console.log("🔵 Updated memory page:", memory.page);
+    console.log("Ã°Å¸â€Âµ Updated memory page:", memory.page);
   }, [currentPage, itemsPerPage]);
 
   useEffect(() => {
@@ -415,7 +415,7 @@ const ClaimList = () => {
       timestamp: Date.now()
     };
     
-    console.log("🔵 SAVED TO MEMORY:", {
+    console.log("Ã°Å¸â€Âµ SAVED TO MEMORY:", {
       page: memory.page,
       itemsPerPage: memory.itemsPerPage,
       clickedId: memory.clickedId,
@@ -518,7 +518,7 @@ const ClaimList = () => {
   const totalPages = Math.ceil(filteredClaims.length / itemsPerPage);
 
   const handlePageChange = (page) => {
-    console.log("🔵 Changing to page:", page);
+    console.log("Ã°Å¸â€Âµ Changing to page:", page);
     setCurrentPage(page);
     memory.page = page;
     const p = new URLSearchParams();
@@ -531,7 +531,7 @@ const ClaimList = () => {
   };
 
   const handleItemsPerPageChange = (val) => {
-    console.log("🔵 Changing items per page to:", val);
+    console.log("Ã°Å¸â€Âµ Changing items per page to:", val);
     setItemsPerPage(val);
     memory.itemsPerPage = val;
     setCurrentPage(1);
@@ -653,7 +653,7 @@ const ClaimList = () => {
           <div>
             <h2 className="text-xl font-bold text-slate-900">List Pengajuan Klaim Terverifikasi</h2>
             {(highlightedId || storedClaimId || memory.clickedId) && (
-              <p className="text-xs text-blue-600 mt-1">🔵 Kembali ke klaim ID: {highlightedId || storedClaimId || memory.clickedId}</p>
+              <p className="text-xs text-blue-600 mt-1">Ã°Å¸â€Âµ Kembali ke klaim ID: {highlightedId || storedClaimId || memory.clickedId}</p>
             )}
             <p className="text-xs text-slate-400 mt-1">Halaman {currentPage} dari {totalPages}</p>
           </div>
@@ -864,7 +864,7 @@ const ClaimList = () => {
           <div className="bg-white rounded-xl max-w-md w-full shadow-xl">
             <div className="border-b px-6 py-4 flex justify-between items-center">
               <h3 className="text-lg font-semibold flex items-center gap-2"><FaCommentAlt className="text-red-600" /> Alasan Penolakan</h3>
-              <button onClick={() => setShowReasonModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
+              <button onClick={() => setShowReasonModal(false)} className="text-slate-400 hover:text-slate-600">Ã¢Å“â€¢</button>
             </div>
             <div className="p-6">
               <div className="bg-red-50 border border-red-200 rounded-lg p-4">

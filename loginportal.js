@@ -17,7 +17,7 @@ const LoginPortal = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const apiUrl = `${process.env.REACT_APP_BACKEND_HOST}/users/account/login`;
+    const apiUrl = `${process.env.REACT_APP_BACKEND_AUTH}/users/account/login`;
 
     try {
       console.log('Sending data:', { username, password });

@@ -9,7 +9,7 @@ const FleetTable = () => {
   useEffect(() => {
     const fetchFleetData = async () => {
       try {
-        const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/masters/fleet`);
+        const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/masters/fleet`);
         const fetchedData = response.data.express21.results.data;
         setFleetData(fetchedData);
         setLoading(false);

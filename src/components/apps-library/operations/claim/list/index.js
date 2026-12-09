@@ -174,7 +174,7 @@ const ProfessionalClaimForm = () => {
         timestamp: Date.now()
       };
       
-      console.log("🔵 STORED IN MEMORY:", window.__returnToClaim);
+      console.log("Ã°Å¸â€Âµ STORED IN MEMORY:", window.__returnToClaim);
     }
     
     // Clean up when component unmounts (optional - keep for 5 seconds then clear)
@@ -190,7 +190,7 @@ const ProfessionalClaimForm = () => {
     return localStorage.getItem("token");
   };
 
-  const baseUrl = process.env.REACT_APP_BACKEND_HOST || "http://192.168.4.27:7777";
+  const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
 
   const [selectedCompany, setSelectedCompany] = useState('ANDALAN');
   const [editingId, setEditingId] = useState(null);
@@ -340,7 +340,7 @@ const ProfessionalClaimForm = () => {
     if (parsed.error_message?.toLowerCase().includes('claim with this shipment code has been accepted')) {
       showAlert(
         'error',
-        '⚠️ Klaim Gagal Dibuat',
+        'Ã¢Å¡Â Ã¯Â¸Â Klaim Gagal Dibuat',
         'Maaf, nomor resi ini sudah memiliki klaim yang diterima sebelumnya.\n\n' +
         'Silakan gunakan nomor resi lain atau hubungi administrator untuk informasi lebih lanjut.',
         {
@@ -365,7 +365,7 @@ const ProfessionalClaimForm = () => {
     
     showAlert(
       'error',
-      '❌ Error',
+      'Ã¢ÂÅ’ Error',
       parsed.error_message || defaultMessage,
       details
     );
@@ -392,13 +392,13 @@ const ProfessionalClaimForm = () => {
   const handleViewInstrument = () => {
     if (instrumentFileUrl) {
       window.open(instrumentFileUrl, '_blank');
-      showInfo('📄 File Instrument', 'Membuka file instrument di tab baru');
+      showInfo('Ã°Å¸â€œâ€ž File Instrument', 'Membuka file instrument di tab baru');
     } else if (instrumentFile) {
       const url = URL.createObjectURL(instrumentFile);
       window.open(url, '_blank');
-      showInfo('📄 File Instrument', 'Membuka file preview di tab baru');
+      showInfo('Ã°Å¸â€œâ€ž File Instrument', 'Membuka file preview di tab baru');
     } else {
-      showWarning('⚠️ File Tidak Ditemukan', 'Tidak ada file instrument untuk ditampilkan');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â File Tidak Ditemukan', 'Tidak ada file instrument untuk ditampilkan');
     }
   };
 
@@ -407,7 +407,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -421,7 +421,7 @@ const ProfessionalClaimForm = () => {
       const banks = response.data?.express21?.results?.data || [];
       setBankOptions(banks);
       console.log('Bank options loaded:', banks);
-      showSuccess('✅ Berhasil', `Berhasil memuat ${banks.length} daftar bank`);
+      showSuccess('Ã¢Å“â€¦ Berhasil', `Berhasil memuat ${banks.length} daftar bank`);
     } catch (error) {
       console.error('Error fetching bank list:', error);
       showApiError(error, 'Gagal memuat daftar bank. Menggunakan data bank default.');
@@ -442,7 +442,7 @@ const ProfessionalClaimForm = () => {
 
     if (!resiNumber?.trim()) {
       setSearchError('Masukkan nomor resi terlebih dahulu');
-      showWarning('⚠️ Resi Kosong', 'Harap masukkan nomor resi terlebih dahulu sebelum mencari');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Resi Kosong', 'Harap masukkan nomor resi terlebih dahulu sebelum mencari');
       return false;
     }
 
@@ -452,7 +452,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return false;
       }
 
@@ -477,20 +477,20 @@ const ProfessionalClaimForm = () => {
         setTotalKilo(shipmentData.ttl_chargeable_weight?.toString() || '');
         setSearchError('');
         
-        const message = `✅ Data Resi Ditemukan!\n\n` +
-          `📦 Resi: ${resiNumber}\n` +
-          `🏢 Customer: ${shipmentData.customer_name || '-'}\n` +
-          `📍 Asal: ${shipmentData.origin_city || '-'}\n` +
-          `📍 Tujuan: ${shipmentData.dest_city || '-'}\n` +
-          `📦 Koli: ${shipmentData.ttl_piece || 0}\n` +
-          `⚖️ Berat: ${shipmentData.ttl_chargeable_weight || 0} Kg`;
+        const message = `Ã¢Å“â€¦ Data Resi Ditemukan!\n\n` +
+          `Ã°Å¸â€œÂ¦ Resi: ${resiNumber}\n` +
+          `Ã°Å¸ÂÂ¢ Customer: ${shipmentData.customer_name || '-'}\n` +
+          `Ã°Å¸â€œÂ Asal: ${shipmentData.origin_city || '-'}\n` +
+          `Ã°Å¸â€œÂ Tujuan: ${shipmentData.dest_city || '-'}\n` +
+          `Ã°Å¸â€œÂ¦ Koli: ${shipmentData.ttl_piece || 0}\n` +
+          `Ã¢Å¡â€“Ã¯Â¸Â Berat: ${shipmentData.ttl_chargeable_weight || 0} Kg`;
         
-        showSuccess('✅ Resi Ditemukan', message);
+        showSuccess('Ã¢Å“â€¦ Resi Ditemukan', message);
         return true;
       } else {
         const errorMsg = `Data tidak ditemukan untuk nomor resi: ${resiNumber}`;
         setSearchError(errorMsg);
-        showWarning('⚠️ Resi Tidak Ditemukan', errorMsg);
+        showWarning('Ã¢Å¡Â Ã¯Â¸Â Resi Tidak Ditemukan', errorMsg);
         return false;
       }
     } catch (error) {
@@ -509,7 +509,7 @@ const ProfessionalClaimForm = () => {
   const fetchAllGoodsData = async () => {
     const token = getAuthToken();
     if (!token) {
-      showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+      showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
       return;
     }
 
@@ -547,13 +547,13 @@ const ProfessionalClaimForm = () => {
 
   const fetchClaimData = async () => {
     if (!id) {
-      showWarning('⚠️ ID Tidak Valid', 'ID Klaim tidak ditemukan');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â ID Tidak Valid', 'ID Klaim tidak ditemukan');
       return;
     }
 
     const token = getAuthToken();
     if (!token) {
-      showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+      showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
       return;
     }
 
@@ -610,7 +610,7 @@ const ProfessionalClaimForm = () => {
       } else {
         const errorMsg = `Claim dengan ID ${id} tidak ditemukan`;
         setError(errorMsg);
-        showWarning('⚠️ Data Tidak Ditemukan', errorMsg);
+        showWarning('Ã¢Å¡Â Ã¯Â¸Â Data Tidak Ditemukan', errorMsg);
       }
     } catch (err) {
       const errorMsg = `Gagal memuat data klaim: ${err.message}`;
@@ -624,7 +624,7 @@ const ProfessionalClaimForm = () => {
   const fetchClaimTypes = async () => {
     const token = getAuthToken();
     if (!token) {
-      showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+      showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
       return;
     }
 
@@ -641,7 +641,7 @@ const ProfessionalClaimForm = () => {
       const claimTypes = response.data?.express21?.results?.data || [];
       setClaimTypeOptions(claimTypes);
       console.log('Claim types loaded:', claimTypes);
-      showSuccess('✅ Berhasil', `Berhasil memuat ${claimTypes.length} jenis klaim`);
+      showSuccess('Ã¢Å“â€¦ Berhasil', `Berhasil memuat ${claimTypes.length} jenis klaim`);
     } catch (error) {
       console.error('Error fetching claim types:', error);
       showApiError(error, 'Gagal memuat jenis klaim. Menggunakan data default.');
@@ -718,11 +718,11 @@ const ProfessionalClaimForm = () => {
       const file = e.target.files[0];
       if (file) {
         if (file.size > 5 * 1024 * 1024) {
-          showWarning('⚠️ File Terlalu Besar', 
+          showWarning('Ã¢Å¡Â Ã¯Â¸Â File Terlalu Besar', 
             `Ukuran file terlalu besar!\n\n` +
-            `📄 Nama: ${file.name}\n` +
-            `📦 Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
-            `📏 Maksimal: 5 MB\n\n` +
+            `Ã°Å¸â€œâ€ž Nama: ${file.name}\n` +
+            `Ã°Å¸â€œÂ¦ Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
+            `Ã°Å¸â€œÂ Maksimal: 5 MB\n\n` +
             `Silakan pilih file yang lebih kecil.`
           );
           return;
@@ -730,11 +730,11 @@ const ProfessionalClaimForm = () => {
         setInstrumentFile(file);
         setInstrumentFileName(file.name);
         setInstrumentFileUrl('');
-        showSuccess('✅ File Dipilih', 
+        showSuccess('Ã¢Å“â€¦ File Dipilih', 
           `File berhasil dipilih!\n\n` +
-          `📄 Nama: ${file.name}\n` +
-          `📦 Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
-          `📁 Format: ${file.type || 'Tidak diketahui'}`
+          `Ã°Å¸â€œâ€ž Nama: ${file.name}\n` +
+          `Ã°Å¸â€œÂ¦ Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
+          `Ã°Å¸â€œÂ Format: ${file.type || 'Tidak diketahui'}`
         );
       }
     };
@@ -749,22 +749,22 @@ const ProfessionalClaimForm = () => {
       const file = e.target.files[0];
       if (file) {
         if (file.size > 2 * 1024 * 1024) {
-          showWarning('⚠️ Foto Terlalu Besar', 
+          showWarning('Ã¢Å¡Â Ã¯Â¸Â Foto Terlalu Besar', 
             `Ukuran foto terlalu besar!\n\n` +
-            `📷 Nama: ${file.name}\n` +
-            `📦 Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
-            `📏 Maksimal: 2 MB\n\n` +
+            `Ã°Å¸â€œÂ· Nama: ${file.name}\n` +
+            `Ã°Å¸â€œÂ¦ Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
+            `Ã°Å¸â€œÂ Maksimal: 2 MB\n\n` +
             `Silakan pilih foto yang lebih kecil atau kompres foto terlebih dahulu.`
           );
           return;
         }
         setFotoFile(file);
         setFotoPreview(URL.createObjectURL(file));
-        showSuccess('✅ Foto Diupload', 
+        showSuccess('Ã¢Å“â€¦ Foto Diupload', 
           `Foto berhasil diupload!\n\n` +
-          `📷 Nama: ${file.name}\n` +
-          `📦 Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
-          `📁 Format: ${file.type || 'Tidak diketahui'}`
+          `Ã°Å¸â€œÂ· Nama: ${file.name}\n` +
+          `Ã°Å¸â€œÂ¦ Ukuran: ${(file.size / 1024 / 1024).toFixed(2)} MB\n` +
+          `Ã°Å¸â€œÂ Format: ${file.type || 'Tidak diketahui'}`
         );
       }
     };
@@ -774,7 +774,7 @@ const ProfessionalClaimForm = () => {
   const handleDeleteItem = async (uid) => {
     if (!uid) {
       setItems(items.filter(item => item.id !== uid));
-      showInfo('🗑️ Item Dihapus', 'Item berhasil dihapus dari list (belum tersimpan di database)');
+      showInfo('Ã°Å¸â€”â€˜Ã¯Â¸Â Item Dihapus', 'Item berhasil dihapus dari list (belum tersimpan di database)');
       return;
     }
     
@@ -783,7 +783,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -797,7 +797,7 @@ const ProfessionalClaimForm = () => {
       });
       setItems(items.filter(item => item.id !== uid));
       console.log(`Item with UID ${uid} deleted successfully`);
-      showSuccess('✅ Item Dihapus', `Item berhasil dihapus dari database!\n\n🆔 ID: ${uid}`);
+      showSuccess('Ã¢Å“â€¦ Item Dihapus', `Item berhasil dihapus dari database!\n\nÃ°Å¸â€ â€ ID: ${uid}`);
     } catch (err) {
       console.error('Error deleting item:', err);
       showApiError(err, 'Gagal menghapus barang dari database');
@@ -814,46 +814,46 @@ const ProfessionalClaimForm = () => {
     setCatatan(item.note || '');
     setFotoPreview(item.fotoPreview || '');
     setFotoFile(item.fotoFile || null);
-    showInfo('✏️ Edit Item', 
+    showInfo('Ã¢Å“ÂÃ¯Â¸Â Edit Item', 
       `Mengedit item: ${item.item_code}\n\n` +
-      `📦 Jenis: ${item.item_type}\n` +
-      `📊 Kategori: ${item.category || '-'}\n` +
-      `📐 Jumlah: ${item.quantity}\n` +
-      `💰 Harga: Rp ${Number(item.price).toLocaleString('id-ID')}`
+      `Ã°Å¸â€œÂ¦ Jenis: ${item.item_type}\n` +
+      `Ã°Å¸â€œÅ  Kategori: ${item.category || '-'}\n` +
+      `Ã°Å¸â€œÂ Jumlah: ${item.quantity}\n` +
+      `Ã°Å¸â€™Â° Harga: Rp ${Number(item.price).toLocaleString('id-ID')}`
     );
   };
 
   // Handle verify item
   const handleVerifyItem = async (item) => {
     if (!item.id) {
-      showWarning('⚠️ Item Tidak Valid', 'ID item tidak ditemukan untuk verifikasi');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Item Tidak Valid', 'ID item tidak ditemukan untuk verifikasi');
       return;
     }
     
     if (item.isVerified) {
-      showWarning('⚠️ Sudah Diverifikasi', 
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Sudah Diverifikasi', 
         `Item ini sudah diverifikasi sebelumnya.\n\n` +
-        `📦 Kode: ${item.item_code}\n` +
-        `👤 Diverifikasi oleh: ${item.verifiedBy || 'Tidak diketahui'}\n` +
-        `🕐 Waktu: ${item.verifiedAt ? new Date(item.verifiedAt).toLocaleString('id-ID') : 'Tidak diketahui'}`
+        `Ã°Å¸â€œÂ¦ Kode: ${item.item_code}\n` +
+        `Ã°Å¸â€˜Â¤ Diverifikasi oleh: ${item.verifiedBy || 'Tidak diketahui'}\n` +
+        `Ã°Å¸â€¢Â Waktu: ${item.verifiedAt ? new Date(item.verifiedAt).toLocaleString('id-ID') : 'Tidak diketahui'}`
       );
       return;
     }
     
     if (!window.confirm(
-      `🔍 Verifikasi Item\n\n` +
+      `Ã°Å¸â€Â Verifikasi Item\n\n` +
       `Apakah Anda yakin ingin memverifikasi item ini?\n\n` +
-      `📦 Kode: ${item.item_code}\n` +
-      `📊 Jenis: ${item.item_type}\n` +
-      `💰 Harga: Rp ${Number(item.price).toLocaleString('id-ID')}\n` +
-      `📐 Jumlah: ${item.quantity}\n\n` +
+      `Ã°Å¸â€œÂ¦ Kode: ${item.item_code}\n` +
+      `Ã°Å¸â€œÅ  Jenis: ${item.item_type}\n` +
+      `Ã°Å¸â€™Â° Harga: Rp ${Number(item.price).toLocaleString('id-ID')}\n` +
+      `Ã°Å¸â€œÂ Jumlah: ${item.quantity}\n\n` +
       `Item akan ditandai sebagai terverifikasi.`
     )) return;
 
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -886,12 +886,12 @@ const ProfessionalClaimForm = () => {
           : prevItem
       ));
 
-      showSuccess('✅ Item Terverifikasi', 
+      showSuccess('Ã¢Å“â€¦ Item Terverifikasi', 
         `Item berhasil diverifikasi!\n\n` +
-        `📦 Kode: ${item.item_code}\n` +
-        `📊 Jenis: ${item.item_type}\n` +
-        `👤 Diverifikasi oleh: ${userName}\n` +
-        `🕐 Waktu: ${new Date().toLocaleString('id-ID')}`
+        `Ã°Å¸â€œÂ¦ Kode: ${item.item_code}\n` +
+        `Ã°Å¸â€œÅ  Jenis: ${item.item_type}\n` +
+        `Ã°Å¸â€˜Â¤ Diverifikasi oleh: ${userName}\n` +
+        `Ã°Å¸â€¢Â Waktu: ${new Date().toLocaleString('id-ID')}`
       );
 
     } catch (error) {
@@ -902,13 +902,13 @@ const ProfessionalClaimForm = () => {
 
   const handleAddItem = async () => {
     if (!kodeItem || !jenisItem || !jumlahBarang || !hargaSatuan) {
-      showWarning('⚠️ Data Tidak Lengkap', 
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Data Tidak Lengkap', 
         'Harap lengkapi semua field item!\n\n' +
         'Field yang wajib diisi:\n' +
-        '✓ Kode Item\n' +
-        '✓ Jenis Item\n' +
-        '✓ Jumlah Barang\n' +
-        '✓ Harga Satuan'
+        'Ã¢Å“â€œ Kode Item\n' +
+        'Ã¢Å“â€œ Jenis Item\n' +
+        'Ã¢Å“â€œ Jumlah Barang\n' +
+        'Ã¢Å“â€œ Harga Satuan'
       );
       return;
     }
@@ -916,7 +916,7 @@ const ProfessionalClaimForm = () => {
     const activeParentId = id || currentClaimId;
     
     if (!activeParentId) {
-      showWarning('⚠️ Claim ID Tidak Ditemukan', 
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Claim ID Tidak Ditemukan', 
         'Claim ID tidak ditemukan!\n\n' +
         'Harap simpan klaim terlebih dahulu sebelum menambahkan item.'
       );
@@ -928,7 +928,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
       
@@ -983,13 +983,13 @@ const ProfessionalClaimForm = () => {
         
         setEditingId(null);
         console.log('Item updated successfully:', response.data);
-        showSuccess('✅ Item Diupdate', 
+        showSuccess('Ã¢Å“â€¦ Item Diupdate', 
           `Item berhasil diupdate!\n\n` +
-          `📦 Kode: ${kodeItem.trim()}\n` +
-          `📊 Jenis: ${jenisItem.trim()}\n` +
-          `📐 Jumlah: ${jumlahBarang}\n` +
-          `💰 Harga: Rp ${Number(hargaSatuan).toLocaleString('id-ID')}\n` +
-          `🆔 ID: ${newItemId}`
+          `Ã°Å¸â€œÂ¦ Kode: ${kodeItem.trim()}\n` +
+          `Ã°Å¸â€œÅ  Jenis: ${jenisItem.trim()}\n` +
+          `Ã°Å¸â€œÂ Jumlah: ${jumlahBarang}\n` +
+          `Ã°Å¸â€™Â° Harga: Rp ${Number(hargaSatuan).toLocaleString('id-ID')}\n` +
+          `Ã°Å¸â€ â€ ID: ${newItemId}`
         );
         
       } else {
@@ -1032,13 +1032,13 @@ const ProfessionalClaimForm = () => {
 
         setItems(prev => [...prev, itemData]);
         console.log('New item added with ID:', newItemId);
-        showSuccess('✅ Item Ditambahkan', 
+        showSuccess('Ã¢Å“â€¦ Item Ditambahkan', 
           `Item berhasil ditambahkan!\n\n` +
-          `📦 Kode: ${kodeItem.trim()}\n` +
-          `📊 Jenis: ${jenisItem.trim()}\n` +
-          `📐 Jumlah: ${jumlahBarang}\n` +
-          `💰 Harga: Rp ${Number(hargaSatuan).toLocaleString('id-ID')}\n` +
-          `🆔 ID: ${newItemId || 'Local'}`
+          `Ã°Å¸â€œÂ¦ Kode: ${kodeItem.trim()}\n` +
+          `Ã°Å¸â€œÅ  Jenis: ${jenisItem.trim()}\n` +
+          `Ã°Å¸â€œÂ Jumlah: ${jumlahBarang}\n` +
+          `Ã°Å¸â€™Â° Harga: Rp ${Number(hargaSatuan).toLocaleString('id-ID')}\n` +
+          `Ã°Å¸â€ â€ ID: ${newItemId || 'Local'}`
         );
       }
 
@@ -1068,18 +1068,18 @@ const ProfessionalClaimForm = () => {
     if (selectedOption) {
       setClaimTypeId(selectedId);
       setClaimType(selectedOption.name);
-      showInfo('📋 Jenis Klaim', `Jenis klaim dipilih: ${selectedOption.name}`);
+      showInfo('Ã°Å¸â€œâ€¹ Jenis Klaim', `Jenis klaim dipilih: ${selectedOption.name}`);
     }
   };
 
   const handleDeleteClaim = async () => {
     if (!id) {
-      showWarning('⚠️ ID Tidak Valid', 'ID Klaim tidak ditemukan untuk dihapus');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â ID Tidak Valid', 'ID Klaim tidak ditemukan untuk dihapus');
       return;
     }
     
     const confirmDelete = window.confirm(
-      "⚠️ PERINGATAN!\n\n" +
+      "Ã¢Å¡Â Ã¯Â¸Â PERINGATAN!\n\n" +
       "Apakah Anda yakin ingin menghapus klaim ini?\n" +
       "Seluruh data barang terkait juga akan terhapus secara permanen.\n" +
       `ID Klaim: ${id}\n\n` +
@@ -1091,7 +1091,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -1108,10 +1108,10 @@ const ProfessionalClaimForm = () => {
         console.log("Delete Success. Claim ID:", response.data.id);
       }
       
-      showSuccess('✅ Klaim Dihapus', 
+      showSuccess('Ã¢Å“â€¦ Klaim Dihapus', 
         `Klaim berhasil dihapus!\n\n` +
-        `🆔 ID Klaim: ${id}\n` +
-        `📋 Kode Klaim: ${claimCode || '-'}`
+        `Ã°Å¸â€ â€ ID Klaim: ${id}\n` +
+        `Ã°Å¸â€œâ€¹ Kode Klaim: ${claimCode || '-'}`
       );
       navigate(`/Operations/AccPengajuanKlaim/?page=${returnPage}&itemsPerPage=${returnItemsPerPage}`);
     } catch (err) {
@@ -1124,15 +1124,15 @@ const ProfessionalClaimForm = () => {
 
   const handleSaveReport = async () => {
     if (!awbResi) {
-      showWarning('⚠️ Resi Kosong', 'Harap isi nomor resi terlebih dahulu');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Resi Kosong', 'Harap isi nomor resi terlebih dahulu');
       return;
     }
     if (!claimTypeId) {
-      showWarning('⚠️ Jenis Klaim Kosong', 'Harap pilih jenis klaim');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Jenis Klaim Kosong', 'Harap pilih jenis klaim');
       return;
     }
     if (items.length === 0) {
-      showWarning('⚠️ Tidak Ada Barang', 'Minimal harus ada 1 barang untuk menyimpan laporan');
+      showWarning('Ã¢Å¡Â Ã¯Â¸Â Tidak Ada Barang', 'Minimal harus ada 1 barang untuk menyimpan laporan');
       return;
     }
 
@@ -1141,7 +1141,7 @@ const ProfessionalClaimForm = () => {
     try {
       const token = getAuthToken();
       if (!token) {
-        showWarning('🔑 Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
+        showWarning('Ã°Å¸â€â€˜ Autentikasi', 'Token autentikasi tidak ditemukan. Silakan login kembali.');
         return;
       }
 
@@ -1243,20 +1243,20 @@ const ProfessionalClaimForm = () => {
       }
 
       const successMessage = isEditMode 
-        ? `✅ Laporan berhasil diupdate!\n\n` +
-          `🆔 ID Klaim: ${finalClaimId}\n` +
-          `📋 Kode Klaim: ${claimCode || '-'}\n` +
-          `📦 Total Item: ${savedItems}\n` +
-          `💰 Total Nilai: Rp ${grandTotal.toLocaleString('id-ID')}\n` +
-          `🏢 Perusahaan: ${selectedCompany}`
-        : `✅ Laporan berhasil disimpan!\n\n` +
-          `🆔 ID Klaim: ${finalClaimId}\n` +
-          `📋 Kode Klaim: ${claimCode || '-'}\n` +
-          `📦 Total Item: ${savedItems}\n` +
-          `💰 Total Nilai: Rp ${grandTotal.toLocaleString('id-ID')}\n` +
-          `🏢 Perusahaan: ${selectedCompany}`;
+        ? `Ã¢Å“â€¦ Laporan berhasil diupdate!\n\n` +
+          `Ã°Å¸â€ â€ ID Klaim: ${finalClaimId}\n` +
+          `Ã°Å¸â€œâ€¹ Kode Klaim: ${claimCode || '-'}\n` +
+          `Ã°Å¸â€œÂ¦ Total Item: ${savedItems}\n` +
+          `Ã°Å¸â€™Â° Total Nilai: Rp ${grandTotal.toLocaleString('id-ID')}\n` +
+          `Ã°Å¸ÂÂ¢ Perusahaan: ${selectedCompany}`
+        : `Ã¢Å“â€¦ Laporan berhasil disimpan!\n\n` +
+          `Ã°Å¸â€ â€ ID Klaim: ${finalClaimId}\n` +
+          `Ã°Å¸â€œâ€¹ Kode Klaim: ${claimCode || '-'}\n` +
+          `Ã°Å¸â€œÂ¦ Total Item: ${savedItems}\n` +
+          `Ã°Å¸â€™Â° Total Nilai: Rp ${grandTotal.toLocaleString('id-ID')}\n` +
+          `Ã°Å¸ÂÂ¢ Perusahaan: ${selectedCompany}`;
 
-      showSuccess(isEditMode ? '✅ Laporan Diupdate' : '✅ Laporan Disimpan', successMessage);
+      showSuccess(isEditMode ? 'Ã¢Å“â€¦ Laporan Diupdate' : 'Ã¢Å“â€¦ Laporan Disimpan', successMessage);
 
       if (isEditMode) {
         await fetchClaimData();
@@ -1276,7 +1276,7 @@ const ProfessionalClaimForm = () => {
         if (status.error_message?.toLowerCase().includes('claim with this shipment code has been accepted')) {
           showAlert(
             'error',
-            '⚠️ Klaim Gagal Dibuat',
+            'Ã¢Å¡Â Ã¯Â¸Â Klaim Gagal Dibuat',
             'Maaf, nomor resi ini sudah memiliki klaim yang diterima sebelumnya.\n\n' +
             'Silakan gunakan nomor resi lain atau hubungi administrator untuk informasi lebih lanjut.',
             {
@@ -1289,7 +1289,7 @@ const ProfessionalClaimForm = () => {
         } else {
           showAlert(
             'error',
-            '❌ Error',
+            'Ã¢ÂÅ’ Error',
             status.error_message || status.message || 'Gagal menyimpan laporan',
             {
               error_code: status.error_code || 'N/A',
@@ -1303,7 +1303,7 @@ const ProfessionalClaimForm = () => {
         const status = error.response.data.status;
         showAlert(
           'error',
-          '❌ Error',
+          'Ã¢ÂÅ’ Error',
           status.error_message || status.message || 'Gagal menyimpan laporan',
           {
             error_code: status.error_code || 'N/A',
@@ -1584,7 +1584,7 @@ const ProfessionalClaimForm = () => {
                             const selectedBank = bankOptions.find(bank => bank.name === selectedBankName);
                             if (selectedBank) {
                               setAccountBankId(selectedBank.id);
-                              showInfo('🏦 Bank Dipilih', `Bank dipilih: ${selectedBankName}`);
+                              showInfo('Ã°Å¸ÂÂ¦ Bank Dipilih', `Bank dipilih: ${selectedBankName}`);
                             }
                           }}
                           className="w-full border border-slate-300 rounded-r-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition bg-white"
@@ -1894,8 +1894,8 @@ const ProfessionalClaimForm = () => {
               const page = parseInt(params.get('page')) || 1;
               const items = parseInt(params.get('itemsPerPage')) || 10;
               
-              console.log("🔵 GOING BACK TO LIST - Page:", page, "Items:", items);
-              console.log("🔵 Memory stored:", window.__returnToClaim);
+              console.log("Ã°Å¸â€Âµ GOING BACK TO LIST - Page:", page, "Items:", items);
+              console.log("Ã°Å¸â€Âµ Memory stored:", window.__returnToClaim);
               
               navigate(`/Operations/AccPengajuanKlaim/?page=${page}&itemsPerPage=${items}`);
             }}

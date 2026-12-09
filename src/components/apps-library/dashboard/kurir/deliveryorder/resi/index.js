@@ -17,7 +17,7 @@ const ResiDetails = () => {
         if (!token) throw new Error("Authentication token is missing.");
 
         const trackingResponse = await axios.get(
-          `https://partner-api.21express.co.id/siscos/tracking/multitrack?resi_no=${resi}`,
+          `${process.env.REACT_APP_BACKEND_AUTH}/siscos/tracking/multitrack?resi_no=${resi}`,
           {
             headers: {
               Authorization: `Basic ${token}`,

@@ -20,7 +20,7 @@ const DeliveryDetails = () => {
         if (!token) throw new Error("Authentication token is missing.");
 
         const response = await axios.get(
-          `${process.env.REACT_APP_BACKEND_HOST}/siscos/deliverylist?code=${code}`,
+          `${process.env.REACT_APP_BACKEND_AUTH}/siscos/deliverylist?code=${code}`,
           {
             headers: {
               Authorization: `Basic ${token}`,

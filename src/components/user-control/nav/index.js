@@ -172,7 +172,7 @@ const Nav = () => {
       window.location.href = "/";
     }
 
-    const urls = `${process.env.REACT_APP_BACKEND_HOST}/menus/web-menu/list?access=true`;
+    const urls = `${process.env.REACT_APP_BACKEND_AUTH}/menus/web-menu/list?access=true`;
     axios
       .get(urls, {
         headers: {

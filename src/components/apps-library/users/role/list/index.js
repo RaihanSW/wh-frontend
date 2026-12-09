@@ -29,7 +29,7 @@ const UserPageTest = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/role/list`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/role/list`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',

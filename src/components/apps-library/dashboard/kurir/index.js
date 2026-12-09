@@ -58,7 +58,7 @@ const KurirDashboard = () => {
       if (!token) throw new Error("Authentication token is missing.");
 
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/devkits/dashboard/kurirlist?search=${search}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/devkits/dashboard/kurirlist?search=${search}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -118,7 +118,7 @@ const KurirDashboard = () => {
       setToDate(endDate)
 
       const deliveryResponse = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/devkits/dashboard/deliverylist?messenger_id=${selectedKurir.value}&start_date=${startDate}&end_date=${endDate}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/devkits/dashboard/deliverylist?messenger_id=${selectedKurir.value}&start_date=${startDate}&end_date=${endDate}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -129,7 +129,7 @@ const KurirDashboard = () => {
       
       // dashboard pod ini nanti diganti pakai API couriercaching
       const podResponse2 = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/devkits/couriercaching?filter_by_col=courier_id&filter_by_text=${selectedKurir.value}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/devkits/couriercaching?filter_by_col=courier_id&filter_by_text=${selectedKurir.value}`,
         {
           headers: {
             Authorization: `Basic ${token}`,
@@ -138,7 +138,7 @@ const KurirDashboard = () => {
       );
 
       // const podResponse = await axios.get(
-      //   `${process.env.REACT_APP_BACKEND_HOST}/devkits/dashboard/pod?messenger_id=${selectedKurir.value}&start_date=${fromDate}&end_date=${toDate}`,
+      //   `${process.env.REACT_APP_BACKEND_AUTH}/devkits/dashboard/pod?messenger_id=${selectedKurir.value}&start_date=${fromDate}&end_date=${toDate}`,
       //   {
       //     headers: {
       //       Authorization: `Basic ${token}`,
@@ -188,7 +188,7 @@ const KurirDashboard = () => {
 
     try {
       const response = await axios.post(
-        `${process.env.REACT_APP_BACKEND_HOST}/devkits/couriercaching`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/devkits/couriercaching`,
         dataToSend,
         {
           headers: {

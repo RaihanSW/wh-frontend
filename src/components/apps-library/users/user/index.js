@@ -30,7 +30,7 @@ const UserPageTest = () => {
 
     
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/users/auth/account?filter_by_col=account_uid&filter_by_text=${uid}`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/users/auth/account?filter_by_col=account_uid&filter_by_text=${uid}`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
@@ -61,7 +61,7 @@ const UserPageTest = () => {
     try {
     const response = await axios({
         method: "post",
-        url: `http://127.0.0.1:7777/users/auth/account`,
+        url: `${process.env.REACT_APP_BACKEND_AUTH}/users/auth/account`,
         data: jsondata,  // Use the existing formData   
         headers: { 
             Authorization: `Basic ${token}`,

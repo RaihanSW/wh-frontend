@@ -25,7 +25,7 @@ const ClaimList = () => {
 
     useEffect(() => {
     const fetchSummary = async () => {
-        const baseUrl = process.env.REACT_APP_BACKEND_HOST;
+        const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
         const token = localStorage.getItem("token");
 
         try {
@@ -153,7 +153,7 @@ const ClaimList = () => {
                     Storage Plot Layout
                 </h2>
                 <span className="text-sm text-gray-500 absolute right-4">
-                    5 Rows × 6 Columns
+                    5 Rows Ã— 6 Columns
                 </span>
             </div>
 

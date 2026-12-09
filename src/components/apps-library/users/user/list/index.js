@@ -108,7 +108,7 @@ const UserPageTest = () => {
   const fetchUsers = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get(`${process.env.REACT_APP_BACKEND_HOST}/account/list`, {
+      const response = await axios.get(`${process.env.REACT_APP_BACKEND_AUTH}/account/list`, {
         headers: {
           Authorization: `Basic ${token}`,
           'Content-Type': 'application/json',
@@ -131,7 +131,7 @@ const UserPageTest = () => {
     const token = localStorage.getItem('token');
     try {
       const response = await axios.get(
-        `${process.env.REACT_APP_BACKEND_HOST}/users/account?uid=${uid}`,
+        `${process.env.REACT_APP_BACKEND_AUTH}/users/account?uid=${uid}`,
         {
           headers: {
             Authorization: `Basic ${token}`,

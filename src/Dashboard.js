@@ -42,7 +42,7 @@ const Dashboard = () => {
   const toggleTheme = () => setDarkMode(!darkMode);
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
-  const BACKEND_HOST = process.env.REACT_APP_BACKEND_HOST;
+  const BACKEND_HOST = process.env.REACT_APP_BACKEND_AUTH;
 
   const handleLogout = () => {
     localStorage.removeItem("account");
@@ -65,7 +65,7 @@ const Dashboard = () => {
         const [coinData, bitcoinData, fleetResponse] = await Promise.all([
           fetchAPIData("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"),
           fetchAPIData("https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=7"),
-          fetchAPIData(`${process.env.REACT_APP_BACKEND_HOST}/masters/fleet`), // Fetch fleet data
+          fetchAPIData(`${process.env.REACT_APP_BACKEND_AUTH}/masters/fleet`), // Fetch fleet data
         ]);
 
         // Process fleet data
@@ -139,7 +139,7 @@ const Dashboard = () => {
     }
 
     // var params = `asal=${selectedOrigin.id}&tujuan=${selectedKecamatan.id}&berat=${berat}&p=${panjang}&l=${lebar}&t=${tinggi}&inpKota=${selectedOrigin.name}&inpKecamatan=${selectedKecamatan.name}&cityDest=${selectedKecamatan.city_name}`
-    const urls = `${process.env.REACT_APP_BACKEND_HOST}/users/account/info`
+    const urls = `${process.env.REACT_APP_BACKEND_AUTH}/users/account/info`
     axios.get(urls, {
       headers: {
         'Authorization': `Basic ${storedToken}`, // Example header
