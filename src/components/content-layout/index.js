@@ -124,25 +124,25 @@ return (
             <Routes>
                 {/* LandingPage Route */}
                 <Route path="/Operations/Claim" element={<ListPengajuanKlaim />} />
-                <Route path="/Operations/Claim/List/:id" element={<PengajuanKlaimList />} />
+                <Route path="/Operations/Claim/List/:id?" element={<PengajuanKlaimList />} />
                 <Route path="/Operations/Claim/Detail" element={<PengajuanKlaimDetail />} />
                 
                 {/* <Route path="/Dashboard/Fleet" element={<DashboardFleet />} /> */}
                 <Route path="/Dashboard/Storage" element={<DashboardStorage />} />
                 <Route path="/Master/Warehouse" element={<WarehouseList />} />
-                <Route path="/Master/Warehouse/Detail/:id" element={<WarehouseDetail />} />
+                <Route path="/Master/Warehouse/Detail/:id?" element={<WarehouseDetail />} />
                 <Route path="/Master/Storage" element={<StorageList />} />
-                <Route path="/Master/Storage/Detail/:id" element={<StorageDetail />} />
+                <Route path="/Master/Storage/Detail/:id?" element={<StorageDetail />} />
 
                 <Route path="/Menu/Webmenu/List" element={<MenuWebmenuList/>} />
-                <Route path="/Menu/Webmenu/Detail/:id" element={<MenuWebmenuDetail/>} />
+                <Route path="/Menu/Webmenu/Detail/:id?" element={<MenuWebmenuDetail/>} />
                 <Route path="/Users/Accessrole/List" element={<AccessRoleList/>} />
-                <Route path="/Users/Accessrole/Detail/:id" element={<AccessRoleDetail/>} />
+                <Route path="/Users/Accessrole/Detail/:id?" element={<AccessRoleDetail/>} />
                 <Route path="/Users/Accessuser/List" element={<AccessUserList/>} />
-                <Route path="/Users/Accessuser/Detail/:uid" element={<AccessUserDetail/>} />  
+                <Route path="/Users/Accessuser/Detail/:uid?" element={<AccessUserDetail/>} />  
                 <Route path="/Users/Role/List" element={<RoleList/>} />
-                <Route path="/Users/Role/Detail/:id" element={<Roledetail/>} />
-                <Route path="/Users/User/Detail/:uid" element={<UserDetail/>} />
+                <Route path="/Users/Role/Detail/:id?" element={<Roledetail/>} />
+                <Route path="/Users/User/Detail/:uid?" element={<UserDetail/>} />
                 <Route path="/Users/User/List" element={<UserList/>} />
             </Routes>
             </div>           

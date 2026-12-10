@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FaUser, FaEnvelope, FaIdBadge } from "react-icons/fa";
@@ -23,12 +23,7 @@ const UserPageTest = () => {
   const navigate = useNavigate();
   const inputRef = useRef(null);
 
-  useEffect(() => {
-    fetchAccessUser();
-    fetchUserData();
-  }, []);
-
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     const token = localStorage.getItem("token");
 
     try {
@@ -59,9 +54,9 @@ const UserPageTest = () => {
     } finally {
       setLoading(false); // Ensure loading is set to false when fetching is complete
     }
-  };
+  }, [uid]);
 
-  const fetchAccessUser = async () => {
+  const fetchAccessUser = useCallback(async () => {
     const token = localStorage.getItem('token');
 
     try {
@@ -82,7 +77,27 @@ const UserPageTest = () => {
       setError('Failed to load users');
       console.error('Error fetching users:', err);
     }
-  };
+  }, [uid]);
+
+  useEffect(() => {
+    if (!uid) {
+      setAccessUsers([]);
+      setFormData({
+        first_name: "",
+        last_name: "",
+        email: "",
+        roles_id: "",
+      });
+      setError("User ID is required to view access details.");
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    fetchAccessUser();
+    fetchUserData();
+  }, [uid, fetchAccessUser, fetchUserData]);
 
   const handleRevokeAccess = async (user) => {
     const token = localStorage.getItem('token');

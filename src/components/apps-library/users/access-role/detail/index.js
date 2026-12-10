@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FaUser, FaEnvelope, FaIdBadge } from "react-icons/fa";
@@ -23,12 +23,7 @@ const UserPageTest = () => {
   const roles_id = id
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchAccessRole();
-    fetchRolerData();
-  }, []);
-
-  const fetchRolerData = async () => {
+  const fetchRolerData = useCallback(async () => {
     const token = localStorage.getItem("token");
 
     try {
@@ -57,9 +52,9 @@ const UserPageTest = () => {
     } finally {
       setLoading(false); // Ensure loading is set to false when fetching is complete
     }
-  };
+  }, [roles_id]);
 
-  const fetchAccessRole = async () => {
+  const fetchAccessRole = useCallback(async () => {
     const token = localStorage.getItem('token');
 
     try {
@@ -80,7 +75,22 @@ const UserPageTest = () => {
       setError('Failed to load users');
       console.error('Error fetching users:', err);
     }
-  };
+  }, [roles_id]);
+
+  useEffect(() => {
+    if (!roles_id) {
+      setAccessRoles([]);
+      setFormData({ id: "", name: "" });
+      setError("Role ID is required to view access details.");
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    fetchAccessRole();
+    fetchRolerData();
+  }, [roles_id, fetchAccessRole, fetchRolerData]);
 
   const handleRevokeAccess = async (role) => {
     const token = localStorage.getItem('token');

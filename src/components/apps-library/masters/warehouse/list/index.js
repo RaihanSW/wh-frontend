@@ -87,7 +87,7 @@ const WarehouseList = () => {
   };
 
   const handleAddWarehouse = () => {
-    navigate("/Master/Warehouse/Detail/new");
+    navigate("/Master/Warehouse/Detail");
   };
 
   const loadBlockLayouts = async (warehouseId) => {
