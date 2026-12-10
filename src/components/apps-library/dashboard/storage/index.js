@@ -23,62 +23,6 @@ const ClaimList = () => {
     ["empty", "empty", "empty", "empty", "empty", "road"],
     ];
 
-    useEffect(() => {
-    const fetchSummary = async () => {
-        const baseUrl = process.env.REACT_APP_BACKEND_AUTH;
-        const token = localStorage.getItem("token");
-
-        try {
-        const response = await fetch(`${baseUrl}/operations/claim`, {
-            headers: {
-            Authorization: token ? `Basic ${token}` : "",
-            "Content-Type": "application/json",
-            },
-        });
-        const jsonResponse = await response.json();
-
-        let claims = [];
-        let total = 0;
-
-        if (Array.isArray(jsonResponse?.express21?.results?.data)) {
-            claims = jsonResponse.express21.results.data;
-            total = jsonResponse.express21.results.total_records || claims.length;
-        } else if (Array.isArray(jsonResponse?.results?.data)) {
-            claims = jsonResponse.results.data;
-            total = jsonResponse.results.total_records || claims.length;
-        } else if (Array.isArray(jsonResponse)) {
-            claims = jsonResponse;
-            total = claims.length;
-        } else if (Array.isArray(jsonResponse?.data)) {
-            claims = jsonResponse.data;
-            total = jsonResponse.total_records || claims.length;
-        } else {
-            console.warn("Unknown response structure:", jsonResponse);
-        }
-
-        setSummary({
-            total,
-            accepted: claims.filter((claim) => claim.status_name === "ACCEPTED").length,
-            pending: claims.filter(
-            (claim) => claim.status_name === "CREATED" || claim.status_name === "VERIFIED"
-            ).length,
-            returnedOrRejected: claims.filter(
-            (claim) => claim.status_name === "RETURNED" || claim.status_name === "REJECTED"
-            ).length,
-        });
-        } catch (error) {
-        console.error("Error fetching claim summary:", error);
-        setSummary({
-            total: 0,
-            accepted: 0,
-            pending: 0,
-            returnedOrRejected: 0,
-        });
-        }
-    };
-
-    fetchSummary();
-    }, []);
 
     const handlePlotClick = (rowIndex, colIndex, status) => {
         if (status === "road") return;

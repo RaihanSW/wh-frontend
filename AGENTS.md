@@ -114,6 +114,7 @@ npm run build
 - `npm start` runs `react-scripts start` and serves the CRA development app, normally at `http://localhost:3000`.
 - `npm run build` creates the production bundle in `build/` and disables sourcemaps via the package script on Windows.
 - `npm test` runs CRA/Jest tests in watch mode unless passed CI or one-shot flags.
+- Do not create test files unless the user explicitly requests them.
 - For focused validation in CI or automation:
 
 ```powershell
@@ -121,7 +122,7 @@ npm test -- --watchAll=false
 npm run build
 ```
 
-- Update or add focused tests for changed behavior. Existing `src/App.test.js` is a CRA placeholder and may require modernization before it is considered a meaningful regression test.
+- If the user requests tests, keep them focused on changed behavior. Existing `src/App.test.js` is a CRA placeholder and may require modernization before it is considered a meaningful regression test.
 
 ## Change Guidelines
 
