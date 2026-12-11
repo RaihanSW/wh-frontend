@@ -271,18 +271,13 @@ const WarehouseDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 pt-[100px] pb-20 px-4 sm:px-6 lg:px-8 font-sans text-slate-900">
+    <div className="min-h-screen pt-[100px] pb-20 px-4 sm:px-6 lg:px-8 font-sans text-slate-900">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">
-              {isEditMode ? "Edit Warehouse" : "Tambah Warehouse"}
+            <h1 className="text-3xl font-bold text-slate-800">
+              {isEditMode ? "Edit Warehouse" : "Add Warehouse"}
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              {isEditMode
-                ? "Perbarui informasi warehouse. Block-layout ditampilkan sebagai daftar."
-                : "Lengkapi informasi warehouse dan block-layout."}
-            </p>
           </div>
           <button
             type="button"
@@ -323,7 +318,7 @@ const WarehouseDetail = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
             <div className="border-b border-slate-100 bg-slate-50/50 p-6 sm:p-8">
-              <h2 className="mb-6 text-sm font-semibold uppercase tracking-wider text-slate-800">
+              <h2 className="mb-6 text-sm font-bold uppercase tracking-wider text-[#345D98]">
                 Informasi Warehouse
               </h2>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -408,8 +403,8 @@ const WarehouseDetail = () => {
           {isEditMode && (
             <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
               <div className="border-b border-slate-100 bg-slate-50/50 p-6 sm:p-8">
-                <h2 className="mb-5 text-sm font-semibold uppercase tracking-wider text-slate-800">
-                  Block-layout
+                <h2 className="mb-5 text-sm font-bold uppercase tracking-wider text-[#326957]">
+                  Layout Block
                 </h2>
                 {existingBlockLayouts.length > 0 ? (
                   <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -443,8 +438,8 @@ const WarehouseDetail = () => {
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
               <div className="border-b border-slate-100 bg-slate-50/50 p-6 sm:p-8">
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-800">
-                    {isEditMode ? "Tambah Block-layout" : "Block-layout Baru"}
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-[#896039]">
+                    {isEditMode ? "Tambah Layout Block" : "Layout Block Baru"}
                   </h2>
                   <button
                     type="button"
@@ -452,7 +447,7 @@ const WarehouseDetail = () => {
                     className="inline-flex items-center justify-center gap-2 self-start rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
                   >
                     <Plus size={16} />
-                    Tambah Block-layout
+                    Tambah
                   </button>
                 </div>
 

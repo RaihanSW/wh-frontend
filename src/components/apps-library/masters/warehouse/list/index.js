@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { FaCubes, FaWarehouse } from "react-icons/fa";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -148,9 +149,13 @@ const WarehouseList = () => {
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
           <div className="px-6 mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-gray-900 font-bold text-xl tracking-tight">
-              List Warehouse
-            </h2>
+            <div className="flex">
+              <FaWarehouse className="text-blue-500 text-3xl shrink-0" />
+              <h2 className="ml-2 text-gray-900 font-bold text-xl tracking-tight">
+                List Warehouse
+              </h2>
+            </div>
+            
             <button
               type="button"
               onClick={handleAddWarehouse}
@@ -231,7 +236,7 @@ const WarehouseList = () => {
                         onClick={() =>
                           navigate(`/Master/Warehouse/Detail/${warehouse.id}`)
                         }
-                        className="shrink-0 rounded-lg border border-blue-200 bg-white px-3 py-2 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+                        className="shrink-0 rounded-lg border border-blue-200 bg-[#B8D4FA] px-3 py-2 text-sm font-semibold text-blue-700 transition-colors group-hover:bg-white"
                       >
                         Detail
                       </button>
@@ -289,9 +294,13 @@ const WarehouseList = () => {
                                 key={layout.id}
                                 className="bg-white rounded-lg border border-gray-200 px-4 py-3"
                               >
-                                <p className="font-semibold text-gray-900">
-                                  {layout.block_name}
-                                </p>
+                                <div className="flex">
+                                  <FaCubes className="text-blue-500 text-xl shrink-0" />
+                                  <p className="ml-2 font-semibold text-gray-900">
+                                    {layout.block_name}
+                                  </p>
+                                </div>
+                  
                                 <p className="text-sm text-gray-500 mt-1">
                                   {layout.floor
                                     ? `Lantai: ${layout.floor}`
