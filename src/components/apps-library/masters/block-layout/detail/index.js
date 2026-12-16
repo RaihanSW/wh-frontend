@@ -48,6 +48,13 @@ const normalizePlotStatus = (plotCell) =>
     .trim()
     .toLowerCase();
 
+const getPlotCoordinate = (coordinate, fallback) => {
+  const parsedCoordinate = Number(coordinate);
+  return Number.isInteger(parsedCoordinate) && parsedCoordinate > 0
+    ? parsedCoordinate
+    : fallback;
+};
+
 const getPlotTileClass = (status) => {
   switch (status) {
     case "empty":
@@ -244,12 +251,22 @@ const BlockLayoutDetail = () => {
     }
   };
 
-  const plotRows = plot.length;
-  const plotColumns = plot.reduce(
-    (maxColumns, row) => Math.max(maxColumns, row.length),
+  const plotCells = plot.flatMap((row, yIndex) =>
+    row.map((cell, xIndex) => ({
+      cell,
+      xCoordinate: getPlotCoordinate(cell?.x_row, xIndex + 1),
+      yCoordinate: getPlotCoordinate(cell?.y_row, yIndex + 1),
+    }))
+  );
+  const plotRows = plotCells.reduce(
+    (maxRows, plotCell) => Math.max(maxRows, plotCell.yCoordinate),
     0
   );
-  const hasPlotData = plotRows > 0 && plotColumns > 0;
+  const plotColumns = plotCells.reduce(
+    (maxColumns, plotCell) => Math.max(maxColumns, plotCell.xCoordinate),
+    0
+  );
+  const hasPlotData = plotCells.length > 0 && plotRows > 0 && plotColumns > 0;
 
   if (isLoading) {
     return (
@@ -362,69 +379,65 @@ const BlockLayoutDetail = () => {
                     !plotError &&
                     hasPlotData && (
                       <div className="max-h-[24rem] overflow-x-auto overflow-y-auto">
-                        <div className="mx-auto grid w-max gap-2">
-                          {plot.map((row, yIndex) =>
-                            row.length > 0 ? (
-                              <div
-                                key={yIndex}
-                                className="grid gap-2"
-                                style={{
-                                  gridTemplateColumns: `repeat(${row.length}, 4.5rem)`,
-                                }}
-                              >
-                                {row.map((value, xIndex) => {
-                                  const status = normalizePlotStatus(value);
-                                  const isUnavailable = status === "unavailable";
-                                  const label = String(
-                                    value?.status_name ?? value ?? "Unknown"
-                                  );
-                                  const plotName = value?.name || "";
-                                  const xCoordinate =
-                                    value?.x_row ?? xIndex + 1;
-                                  const yCoordinate =
-                                    value?.y_row ?? yIndex + 1;
-                                  const cellTitle = `X: ${xCoordinate}, Y: ${yCoordinate} - ${label}${
-                                    plotName ? ` - ${plotName}` : ""
-                                  }`;
-                                  const tileClass = `absolute left-0 top-0 z-10 flex h-16 w-16 items-center justify-center overflow-hidden rounded-md storage-plot-tile ${getPlotTileClass(
-                                    status
-                                  )}`;
-                                  const plotNameClass =
-                                    "block max-w-full break-words px-1 text-center text-sm font-bold leading-tight text-white";
+                        <div
+                          className="mx-auto grid w-max gap-2"
+                          style={{
+                            gridTemplateColumns: `repeat(${plotColumns}, 4.5rem)`,
+                            gridTemplateRows: `repeat(${plotRows}, 4.5rem)`,
+                          }}
+                        >
+                          {plotCells.map(
+                            ({ cell, xCoordinate, yCoordinate }, index) => {
+                              const status = normalizePlotStatus(cell);
+                              const isUnavailable = status === "unavailable";
+                              const label = String(
+                                cell?.status_name ?? cell ?? "Unknown"
+                              );
+                              const plotName = cell?.name || "";
+                              const cellTitle = `X: ${xCoordinate}, Y: ${yCoordinate} - ${label}${
+                                plotName ? ` - ${plotName}` : ""
+                              }`;
+                              const tileClass = `absolute left-0 top-0 z-10 flex h-16 w-16 items-center justify-center overflow-hidden rounded-md storage-plot-tile ${getPlotTileClass(
+                                status
+                              )}`;
+                              const plotNameClass =
+                                "block max-w-full break-words px-1 text-center text-sm font-bold leading-tight text-white";
 
-                                  return (
-                                    <div
-                                      key={`${yIndex}-${xIndex}`}
-                                      className="relative h-[4.5rem] w-[4.5rem]"
+                              return (
+                                <div
+                                  key={`${yCoordinate}-${xCoordinate}-${index}`}
+                                  className="relative h-[4.5rem] w-[4.5rem]"
+                                  style={{
+                                    gridColumnStart: xCoordinate,
+                                    gridRowStart: yCoordinate,
+                                  }}
+                                >
+                                  {isUnavailable ? (
+                                    <button
+                                      type="button"
+                                      disabled
+                                      title={cellTitle}
+                                      aria-label={cellTitle}
+                                      className={`${tileClass} cursor-not-allowed`}
                                     >
-                                      {isUnavailable ? (
-                                        <button
-                                          type="button"
-                                          disabled
-                                          title={cellTitle}
-                                          aria-label={cellTitle}
-                                          className={`${tileClass} cursor-not-allowed`}
-                                        >
-                                          <span className={plotNameClass}>
-                                            {plotName}
-                                          </span>
-                                        </button>
-                                      ) : (
-                                        <div
-                                          title={cellTitle}
-                                          aria-label={cellTitle}
-                                          className={tileClass}
-                                        >
-                                          <span className={plotNameClass}>
-                                            {plotName}
-                                          </span>
-                                        </div>
-                                      )}
+                                      <span className={plotNameClass}>
+                                        {plotName}
+                                      </span>
+                                    </button>
+                                  ) : (
+                                    <div
+                                      title={cellTitle}
+                                      aria-label={cellTitle}
+                                      className={tileClass}
+                                    >
+                                      <span className={plotNameClass}>
+                                        {plotName}
+                                      </span>
                                     </div>
-                                  );
-                                })}
-                              </div>
-                            ) : null
+                                  )}
+                                </div>
+                              );
+                            }
                           )}
                         </div>
                       </div>
