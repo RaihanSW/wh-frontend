@@ -47,6 +47,11 @@ const StorageDetail = Loadable({
     loading: Loading
 });
 
+const BlockLayoutDetail = Loadable({
+    loader: () => import("../apps-library/masters/block-layout/detail/"),
+    loading: Loading
+});
+
 const MenuWebmenuList = Loadable({
     loader: () => import("../apps-library/menu/webmenu/list/"),
     loading: Loading
@@ -133,6 +138,7 @@ return (
                 <Route path="/Master/Warehouse/Detail/:id?" element={<WarehouseDetail />} />
                 <Route path="/Master/Storage" element={<StorageList />} />
                 <Route path="/Master/Storage/Detail/:id?" element={<StorageDetail />} />
+                <Route path="/Master/BlockLayout/Detail/:id?" element={<BlockLayoutDetail />} />
 
                 <Route path="/Menu/Webmenu/List" element={<MenuWebmenuList/>} />
                 <Route path="/Menu/Webmenu/Detail/:id?" element={<MenuWebmenuDetail/>} />

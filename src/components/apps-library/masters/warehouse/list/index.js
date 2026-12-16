@@ -290,9 +290,17 @@ const WarehouseList = () => {
                         ) : blockLayouts[warehouse.id]?.length > 0 ? (
                           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {blockLayouts[warehouse.id].map((layout) => (
-                              <li
+                              <button
+                                type="button"
                                 key={layout.id}
-                                className="bg-white rounded-lg border border-gray-200 px-4 py-3"
+                                onClick={() =>
+                                  navigate(
+                                    `/Master/BlockLayout/Detail/${encodeURIComponent(
+                                      layout.id
+                                    )}`
+                                  )
+                                }
+                                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-left transition hover:border-blue-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30"
                               >
                                 <div className="flex">
                                   <FaCubes className="text-blue-500 text-xl shrink-0" />
@@ -309,7 +317,7 @@ const WarehouseList = () => {
                                     layout.y_sum != null &&
                                     ` · Ukuran: ${layout.x_sum} x ${layout.y_sum}`}
                                 </p>
-                              </li>
+                              </button>
                             ))}
                           </ul>
                         ) : (
