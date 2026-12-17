@@ -137,7 +137,7 @@ return (
                 <Route path="/Master/Warehouse" element={<WarehouseList />} />
                 <Route path="/Master/Warehouse/Detail/:id?" element={<WarehouseDetail />} />
                 <Route path="/Master/Storage" element={<StorageList />} />
-                <Route path="/Master/Storage/Detail/:id?" element={<StorageDetail />} />
+                <Route path="/Master/Storage/Detail/:uid?" element={<StorageDetail />} />
                 <Route path="/Master/BlockLayout/Detail/:id?" element={<BlockLayoutDetail />} />
 
                 <Route path="/Menu/Webmenu/List" element={<MenuWebmenuList/>} />

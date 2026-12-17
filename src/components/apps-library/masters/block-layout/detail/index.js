@@ -390,6 +390,9 @@ const BlockLayoutDetail = () => {
                             ({ cell, xCoordinate, yCoordinate }, index) => {
                               const status = normalizePlotStatus(cell);
                               const isUnavailable = status === "unavailable";
+                              const storageUid = cell?.uid;
+                              const hasStorageUid = storageUid != null && String(storageUid) !== "";
+                              const isDisabled = !hasStorageUid || isUnavailable;
                               const label = String(
                                 cell?.status_name ?? cell ?? "Unknown"
                               );
@@ -412,29 +415,28 @@ const BlockLayoutDetail = () => {
                                     gridRowStart: yCoordinate,
                                   }}
                                 >
-                                  {isUnavailable ? (
-                                    <button
-                                      type="button"
-                                      disabled
-                                      title={cellTitle}
-                                      aria-label={cellTitle}
-                                      className={`${tileClass} cursor-not-allowed`}
-                                    >
-                                      <span className={plotNameClass}>
-                                        {plotName}
-                                      </span>
-                                    </button>
-                                  ) : (
-                                    <div
-                                      title={cellTitle}
-                                      aria-label={cellTitle}
-                                      className={tileClass}
-                                    >
-                                      <span className={plotNameClass}>
-                                        {plotName}
-                                      </span>
-                                    </div>
-                                  )}
+                                  <button
+                                    type="button"
+                                    disabled={isDisabled}
+                                    onClick={() =>
+                                      navigate(
+                                        `/Master/Storage/Detail/${encodeURIComponent(
+                                          String(storageUid)
+                                        )}`
+                                      )
+                                    }
+                                    title={cellTitle}
+                                    aria-label={cellTitle}
+                                    className={`${tileClass} ${
+                                      isDisabled
+                                        ? "cursor-not-allowed"
+                                        : "cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                    }`}
+                                  >
+                                    <span className={plotNameClass}>
+                                      {plotName}
+                                    </span>
+                                  </button>
                                 </div>
                               );
                             }
